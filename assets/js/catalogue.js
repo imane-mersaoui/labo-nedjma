@@ -123,10 +123,6 @@
         <div class="pdx-tags"><span>${esc(p.u)}</span>${p.u.startsWith(p.f) ? "" : `<span>${esc(p.f)}</span>`}${p.h ? "<span>Homme</span>" : ""}</div>
         ${p.d ? `<p class="pdx-desc">${esc(p.d)}</p>` : `<p class="pdx-desc">${esc(br.name)} — ${esc(p.g)}, parfum ${esc(p.n)}. Formulé et fabriqué par Labo Nedjma en Algérie.</p>`}
         ${p.v ? `<div class="pdx-format">◆ ${esc(p.v)}</div>` : ""}
-        <div class="pdx-actions">
-          <a href="contact.html#b2b" class="btn btn-primary">Devenir distributeur</a>
-          <a href="contact.html" class="btn btn-ghost">Où le trouver ?</a>
-        </div>
         ${same.length ? `<div class="pdx-related"><h4>Dans la même gamme</h4><div class="pdx-rel">${same.map(s => `<button type="button" data-rel="${s.id}"><div class="rel-img">${visual(s)}</div><small>${esc(s.n)}</small></button>`).join("")}</div></div>` : ""}
       </div>
       <button type="button" class="pdx-close" data-close aria-label="Fermer" autofocus><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
