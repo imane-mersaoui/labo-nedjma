@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Produits — Labo Nedjma</title>
+  <meta name="description" content="Catalogue Labo Nedjma : soins capillaires, visage et corps, déodorants, gels douche, savons, eaux de Cologne et parfums des marques Flux Care, Flux Care Men Edition, Flux de Passion et Dakkar." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="assets/css/catalogue.css" />
+<style>[data-soon]{pointer-events:none;cursor:default;opacity:.45}.post[data-soon]{opacity:1}</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <p class="topbar-tag"><span class="star">★</span> Présent depuis 1968</p>
+    <div class="topbar-links">
+      <a href="tel:+21323920293" class="hide-sm">+213 23 92 02 93</a>
+      <a href="mailto:commercial@labo-nedjma.com" class="hide-sm">commercial@labo-nedjma.com</a>
+      <a href="mailto:commercial@labo-nedjma.com?subject=Demande%20distributeur" class="hide-sm">Espace Pro</a>
+      <div class="lang" aria-label="Langue">
+        <a href="#" class="is-active">FR</a><a href="#">EN</a><a href="#" lang="ar">ع</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a href="index.html" class="brand" aria-label="Labo Nedjma, accueil">
+      <img src="assets/logos/labo-nedjma.png" alt="Labo Nedjma — Laboratoires cosmétiques" width="200" height="60">
+    </a>
+
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="index.html#apropos" class="nav-link">Le Groupe</a>
+      <div class="nav-item has-mega">
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="mega-marques">
+          Nos marques
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+        <div class="mega" id="mega-marques">
+          <div class="container mega-inner">
+            <a href="produits.html?marque=flux-care" class="mega-brand mb-care">
+              <span class="mega-img"><img src="assets/img/marque-flux-care.jpg" alt="" loading="lazy"></span>
+              <img class="mega-logo" src="assets/logos/flux-care.png" alt="Flux Care">
+              <span class="mega-txt">Soin capillaire, visage et hygiène. Un soin précis pour chaque besoin.</span>
+            </a>
+            <a href="produits.html?marque=flux-care-men" class="mega-brand mb-men">
+              <span class="mega-img"><img src="assets/img/marque-flux-care-men.jpg" alt="" loading="lazy"></span>
+              <img class="mega-logo" src="assets/logos/flux-care-men.png" alt="Flux Care Men Edition">
+              <span class="mega-txt">La gamme masculine : douche, cheveux, visage et déodorants.</span>
+            </a>
+            <a href="produits.html?marque=flux-de-passion" class="mega-brand mb-passion">
+              <span class="mega-img"><img src="assets/img/marque-flux-de-passion.jpg" alt="" loading="lazy"></span>
+              <img class="mega-logo" src="assets/logos/flux-de-passion.png" alt="Flux de Passion">
+              <span class="mega-txt">Le soin de soi, à la portée de tous : colognes, savons, gels douche.</span>
+            </a>
+            <div class="mega-side">
+              <p class="mega-title">Toutes nos marques</p>
+              <a href="index.html#marques">Flux Care</a>
+              <a href="index.html#marques">Flux Care Men Edition</a>
+              <a href="index.html#marques">Flux de Passion</a>
+              <a href="index.html#marques">Flux de Passion Homme</a>
+              <a href="index.html#marques">Dakkar · Dolfino · Pacific</a>
+              <a href="index.html#marques" class="mega-all">Voir le portefeuille →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="produits.html" class="nav-link is-active" aria-current="page">Produits</a>
+      <a href="index.html#savoirfaire" class="nav-link">Savoir-faire</a>
+      <a href="index.html#magazine" class="nav-link">Magazine</a>
+      <a href="#" aria-disabled="true" tabindex="-1" data-soon title="Bientôt disponible" class="nav-link">Carrière</a>
+      <a href="mailto:commercial@labo-nedjma.com" class="nav-link">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" type="button" aria-label="Rechercher" data-search-open>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m20 20-3.6-3.6" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>
+      </button>
+      <a href="mailto:commercial@labo-nedjma.com?subject=Demande%20distributeur" class="btn btn-primary btn-sm hide-md">Devenir distributeur</a>
+      <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" data-burger><span></span><span></span><span></span></button>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <div class="search-panel" data-search>
+    <form class="container search-form" action="produits.html">
+      <input type="search" name="q" placeholder="Rechercher un produit, une gamme, une marque…" aria-label="Rechercher">
+      <button class="btn btn-primary" type="submit">Rechercher</button>
+      <button class="icon-btn" type="button" aria-label="Fermer" data-search-close>✕</button>
+    </form>
+  </div>
+</header>
+
+<!-- Mobile drawer -->
+<div class="drawer" data-drawer aria-hidden="true">
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <img src="assets/logos/labo-nedjma.png" alt="Labo Nedjma" width="150">
+      <button class="icon-btn" type="button" aria-label="Fermer le menu" data-drawer-close>✕</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="index.html">Accueil</a>
+      <a href="index.html#apropos">Le Groupe</a>
+      <details>
+        <summary>Nos marques</summary>
+        <a href="produits.html?marque=flux-care"><img src="assets/logos/flux-care.png" alt="">Flux Care</a>
+        <a href="produits.html?marque=flux-care-men"><img src="assets/logos/flux-care-men.png" alt="">Flux Care Men Edition</a>
+        <a href="produits.html?marque=flux-de-passion"><img src="assets/logos/flux-de-passion.png" alt="">Flux de Passion</a>
+        <a href="index.html#marques">Toutes nos marques →</a>
+      </details>
+      <a href="produits.html" class="is-active">Produits</a>
+      <a href="index.html#savoirfaire">Savoir-faire</a>
+      <a href="index.html#magazine">Magazine</a>
+      <a href="#" aria-disabled="true" tabindex="-1" data-soon title="Bientôt disponible">Carrière</a>
+      <a href="mailto:commercial@labo-nedjma.com">Contact</a>
+    </nav>
+    <a href="mailto:commercial@labo-nedjma.com?subject=Demande%20distributeur" class="btn btn-primary btn-block">Devenir distributeur</a>
+    <a href="mailto:commercial@labo-nedjma.com?subject=Demande%20distributeur" class="btn btn-ghost btn-block">Espace Pro</a>
+    <p class="drawer-contact">commercial@labo-nedjma.com<br>+213 23 92 02 93</p>
+  </div>
+</div>
+
+<main>
+<section class="page-hero page-hero--plain pc-hero">
+  <div class="container page-hero-inner">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>/</span><span>Produits</span></nav>
+    <p class="hero-kicker" style="opacity:1;transform:none"><span style="transform:none"></span>Catalogue</p>
+    <h1>Nos <em>produits</em>.</h1>
+    <p class="lead">Soins capillaires, visage et corps, déodorants, gels douche, savons et parfums : retrouvez toutes les références de nos marques.</p>
+    <div class="pc-hero-stats"><div><strong>469</strong><span>Références</span></div><div><strong>5</strong><span>Marques</span></div><div><strong>85</strong><span>Gammes</span></div></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:44px" id="catalogue">
+  <div class="container">
+    <div class="pc-brands" data-pc-brands role="group" aria-label="Filtrer par marque"></div>
+    <div class="pc-toolbar">
+      <label class="pc-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="Rechercher un produit, un parfum…" aria-label="Rechercher un produit" data-pc-search></label>
+      <div class="pc-chips" data-pc-chips role="group" aria-label="Filtrer par univers"></div>
+      <select class="pc-sort" data-pc-sort aria-label="Trier"><option value="default">Trier : sélection</option><option value="az">Nom A → Z</option><option value="gamme">Gamme A → Z</option></select>
+      <span class="pc-count" data-pc-count></span>
+    </div>
+    <div class="pc-grid" data-pc-grid aria-live="polite"></div>
+    <div class="pc-empty" data-pc-empty hidden><h3>Aucun produit trouvé</h3><p>Essayez un autre mot-clé ou réinitialisez les filtres.</p><button type="button" class="btn btn-ghost" data-pc-reset>Réinitialiser</button></div>
+    <div class="pc-more" data-pc-more><div class="pc-progress"><i data-pc-progress></i></div><p data-pc-more-txt></p><button type="button" class="btn btn-primary" data-pc-more-btn>Afficher plus de produits</button></div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="cta-b2b reveal">
+      <div>
+        <span class="eyebrow eyebrow-light">Professionnels</span>
+        <h2>Distributeurs, grossistes, export : travaillons ensemble.</h2>
+        <p>Notre équipe commerciale vous accompagne et vous transmet le catalogue complet avec formats et conditionnements.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="mailto:commercial@labo-nedjma.com?subject=Demande%20distributeur" class="btn btn-gold">Nous contacter</a>
+        <a href="index.html#marques" class="btn btn-outline-light">Découvrir nos marques</a>
+      </div>
+    </div>
+  </div>
+</section>
+<dialog class="pdx" data-pdx aria-modal="true"></dialog>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="f-brand">
+        <img src="assets/logos/labo-nedjma-blanc.png" alt="Labo Nedjma" width="190">
+        <p>Laboratoires cosmétiques algériens. Formulation, fabrication et conditionnement en Algérie depuis plus de 40 ans.</p>
+        <form class="f-news" data-news>
+          <label for="news">Recevez nos nouveautés</label>
+          <div><input id="news" type="email" placeholder="Votre e-mail" required><button class="btn btn-gold btn-sm" type="submit">OK</button></div>
+        </form>
+      </div>
+      <div class="f-col">
+        <h4>Nos marques</h4>
+        <a href="produits.html?marque=flux-care">Flux Care</a>
+        <a href="produits.html?marque=flux-care-men">Flux Care Men Edition</a>
+        <a href="produits.html?marque=flux-de-passion">Flux de Passion</a>
+        <a href="index.html#marques">Toutes nos marques</a>
+      </div>
+      <div class="f-col">
+        <h4>Le groupe</h4>
+        <a href="index.html#apropos">Notre histoire</a>
+        <a href="index.html#savoirfaire">Qualité &amp; savoir-faire</a>
+        <a href="#" aria-disabled="true" tabindex="-1" data-soon title="Bientôt disponible">Carrière</a>
+        <a href="index.html#magazine">Magazine</a>
+      </div>
+      <div class="f-col">
+        <h4>Contact</h4>
+        <p><strong>Siège</strong><br>4<sup>e</sup> lot, n°11, Douéra, Alger</p>
+        <p><strong>Direction commerciale</strong><br>Zone industrielle d'Oued Smar, Alger</p>
+        <p><a href="tel:+21323920293">+213 23 92 02 93 / 94</a><br><a href="mailto:commercial@labo-nedjma.com">commercial@labo-nedjma.com</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Labo Nedjma — Laboratoires cosmétiques. Tous droits réservés.</span>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M5 9h3v11H5zM6.5 4a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM10 9h3v1.6c.5-.9 1.6-1.8 3.3-1.8 3 0 3.7 2 3.7 4.6V20h-3v-5.6c0-1.4 0-3-1.9-3s-2.1 1.4-2.1 2.9V20h-3z" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M15 3c.4 2.4 1.9 3.9 4 4.1v3.1a7 7 0 0 1-4-1.3V15a6 6 0 1 1-6-6v3.2A2.8 2.8 0 1 0 12 15V3z" fill="currentColor"/></svg></a>
+      </div>
+      <span>#labonedjma</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="assets/data/produits.js"></script>
+<script src="assets/js/catalogue.js"></script>
+</body>
+</html>
