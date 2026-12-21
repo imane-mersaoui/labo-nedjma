@@ -1,0 +1,284 @@
+/* =========================================================
+   Flux de Passion — page « campagne » (direction A : galerie claire)
+   Base crème + bleu nuit. Une seule couleur vive par section.
+   Propre à flux-de-passion.html : ne touche pas au reste du site.
+   ========================================================= */
+/* ---------- Polices du brandbook (fichiers à placer dans assets/fonts/) ----------
+   Si la police est installée sur l'ordinateur, local() la prend directement. */
+@font-face { font-family: "Neue Corp"; src: local("Neue Corp"), local("NeueCorp-Regular"), url("../fonts/NeueCorp.woff2") format("woff2"), url("../fonts/NeueCorp.otf") format("opentype"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Qunetin"; src: local("Qunetin"), url("../fonts/Qunetin.woff2") format("woff2"), url("../fonts/Qunetin.otf") format("opentype"), url("../fonts/Qunetin.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "DIN Next Arabic Cond"; src: local("DIN Next LT Arabic Condensed Bold"), local("DIN Next Arabic Condensed"), url("../fonts/DINNextArabicCond.woff2") format("woff2"), url("../fonts/DINNextArabicCond.otf") format("opentype"), url("../fonts/DINNextArabicCond.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Dast Nevis"; src: local("Dast Nevis"), local("DastNevis"), url("../fonts/DastNevis.woff2") format("woff2"), url("../fonts/DastNevis.otf") format("opentype"), url("../fonts/DastNevis.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+
+.fdp-page {
+  /* base */
+  --cream: #F7F2EF; --paper: #FFFFFF; --ink: #1E1B4B; --ink-2: #4A4870; --line: rgba(30, 27, 75, .12);
+  /* couleurs vives du brandbook : accents uniquement */
+  --pink: #E921A6; --lime: #D4F92A; --blue: #0A2BF5; --orange: #EE5A14; --violet: #6100D6;
+  /* pastels : fonds */
+  --rose: #F2A7B8; --mint: #C1E0BC; --peach: #F7A363; --sky: #45B8F0; --lavender: #DCCBFA;
+  --green-ar: #0F5A4E;
+  /* typographie */
+  --display: "Neue Corp", "Anton", "Bebas Neue", Impact, sans-serif;
+  --serif-it: "Cormorant Garamond", Georgia, serif;
+  --hand: "Qunetin", "Mrs Saint Delafield", cursive;
+  --arabic: "DIN Next Arabic Cond", "Cairo", sans-serif;
+  --arabic-hand: "Dast Nevis", "Aref Ruqaa", serif;
+  /* cadres photo : angles droits partout */
+  --r: 0;
+  --shadow: 0 30px 60px -28px rgba(30, 27, 75, .35);
+  --gutter: max(20px, calc((100% - 1240px) / 2));
+  background: var(--cream);
+}
+.fdp { overflow-x: clip; background: var(--cream); color: var(--ink); }
+.fdp .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.fdp-defs { position: absolute; }
+.fdp-wrap { width: min(1240px, calc(100% - 40px)); margin: 0 auto; }
+.fdp-kicker { display: block; margin: 0 0 14px; font: italic 500 clamp(1.25rem, 1.8vw, 1.6rem)/1.2 var(--serif-it); color: var(--ink-2); }
+.fdp-h2 { margin: 0; font: 400 clamp(2.8rem, 6vw, 5.6rem)/.92 var(--display); text-transform: uppercase; letter-spacing: -.005em; color: var(--ink); }
+.fdp-lede { margin: 0; max-width: 34ch; font-size: clamp(1.05rem, 1.25vw, 1.2rem); line-height: 1.7; color: var(--ink-2); }
+/* lignes de titre révélées une par une (le JS anime clip-path sur .ln > span) */
+.ln { display: block; }
+.ln > span { display: block; }
+
+/* boutons */
+.fdp-btn { display: inline-flex; align-items: center; height: 54px; padding: 0 30px; border-radius: 999px; background: var(--ink); color: #fff; font: 700 .95rem/1 var(--sans); letter-spacing: .01em; transition: background-color .3s; }
+.fdp-btn:hover { background: #2E2A6B; color: #fff; }
+.fdp-btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.fdp-btn--ghost:hover { background: var(--ink); color: #fff; }
+.fdp-btn:focus-visible, .fdp-tile:focus-visible, .fdp-magnet:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+/* barre de progression et curseur (créés par script.js) */
+.fdp-page .scroll-progress { background: var(--ink); height: 3px; }
+.fdp-page .cursor { border-color: var(--ink); display: grid; place-items: center; font: 700 .6rem/1 var(--sans); letter-spacing: .1em; color: #fff; }
+.fdp-page .cursor.is-hover { background: rgba(30, 27, 75, .08); }
+.fdp-page .cursor.is-view { width: 84px; height: 84px; margin: -42px 0 0 -42px; background: var(--ink); }
+.fdp-page .cursor.is-view::after { content: "Voir"; }
+
+/* ---------- 1 · HERO (conservé) ---------- */
+.fdp-hero { position: relative; height: 100vh; min-height: 560px; background: var(--pink); overflow: hidden; }
+.fdp-hero-stage { position: relative; height: 100%; display: grid; place-items: center; }
+.fdp-hero-photo { position: absolute; inset: 0; z-index: 1; transform-origin: 50% 50%;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M100 0c17 0 27 19 25 40 15-15 37-19 49-7s8 34-7 49c21-2 40 8 40 25s-19 27-40 25c15 15 19 37 7 49s-34 8-49-7c2 21-8 40-25 40s-27-19-25-40c-15 15-37 19-49 7s-8-34 7-49c-21 2-40-8-40-25s19-27 40-25C18 67 14 45 26 33s34-8 49 7C73 19 83 0 100 0z'/%3E%3C/svg%3E") center / 100vmax 100vmax no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M100 0c17 0 27 19 25 40 15-15 37-19 49-7s8 34-7 49c21-2 40 8 40 25s-19 27-40 25c15 15 19 37 7 49s-34 8-49-7c2 21-8 40-25 40s-27-19-25-40c-15 15-37 19-49 7s-8-34 7-49c-21 2-40-8-40-25s19-27 40-25C18 67 14 45 26 33s34-8 49 7C73 19 83 0 100 0z'/%3E%3C/svg%3E") center / 100vmax 100vmax no-repeat; }
+.fdp-hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 40%; }
+.fdp-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,27,75,0) 60%, rgba(30,27,75,.3) 100%); }
+.fdp-hero-title { position: relative; z-index: 2; margin: 0; text-align: center; line-height: .8; pointer-events: none; }
+.fdp-flux { display: flex; justify-content: center; font: 400 38vw/.78 var(--display); letter-spacing: -.02em; color: var(--lime); }
+.fdp-flux > span { display: inline-block; }
+.fdp-hero-script { display: block; margin-top: -4vw; font: 400 clamp(3rem, 10.5vw, 10.5rem)/1 var(--hand); color: var(--rose); }
+.fdp-crumb { position: absolute; z-index: 3; left: var(--gutter); top: 28px; color: #fff; }
+.fdp-crumb a { color: rgba(255,255,255,.85); }
+.fdp-hero-hint { position: absolute; z-index: 3; bottom: 28px; left: 50%; transform: translateX(-50%); margin: 0; font: 500 .85rem/1 var(--sans); color: #fff; }
+
+/* ---------- 2 · MANIFESTE ---------- */
+.fdp-manifest { position: relative; background: var(--cream); }
+.fdp-manifest-stage { position: relative; min-height: 100vh; display: grid; align-content: center; gap: 56px; padding: 140px var(--gutter) 90px; overflow: hidden; }
+.fdp-manifest-flower { position: absolute; right: -10vw; top: 50%; width: min(70vw, 760px); margin-top: calc(min(70vw, 760px) / -2); fill: none; stroke: var(--blue); stroke-width: .6; opacity: .14; }
+.fdp-karaoke { position: relative; margin: 0; max-width: 13ch; font: 400 clamp(3.4rem, 9vw, 9rem)/.9 var(--display); text-transform: uppercase; letter-spacing: -.01em; color: var(--blue); }
+.fdp-karaoke .k { display: inline-block; }
+.fdp-mission { position: relative; justify-self: end; max-width: 30ch; margin: 0; font: italic 500 clamp(1.5rem, 2.2vw, 2.1rem)/1.3 var(--serif-it); color: var(--ink); }
+
+/* ---------- 3 · COULEURS (cartes empilées) ---------- */
+.fdp-colors { position: relative; }
+.fdp-colors-stage { position: relative; height: 100vh; min-height: 600px; overflow: hidden; background: var(--rose); }
+.fdp-colors-bg { position: absolute; inset: 0; }
+.fdp-colors-words { position: absolute; inset: 0; display: grid; place-items: center; }
+.fdp-bigword { grid-area: 1 / 1; font: 400 28vw/.8 var(--display); letter-spacing: -.02em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1.5px rgba(30, 27, 75, .22); opacity: 0; }
+.fdp-bigword.is-on { opacity: 1; }
+.fdp-bigword.fdp-ar { font: 400 19vw/1.1 var(--arabic-hand); }
+.fdp-cards { position: absolute; z-index: 2; left: 50%; top: 50%; width: min(30vw, 380px); aspect-ratio: 4 / 5; transform: translate(-50%, -48%); }
+.fdp-card { position: absolute; inset: 0; margin: 0; border-radius: var(--r); overflow: hidden; background: var(--paper); box-shadow: var(--shadow); }
+.fdp-card > img:first-child { width: 100%; height: 100%; object-fit: cover; }
+.fdp-logo-mark { position: absolute; left: 50%; bottom: 18px; width: 32%; transform: translateX(-50%); }
+.fdp-colors-cap { position: absolute; z-index: 3; left: var(--gutter); bottom: 40px; margin: 0; font: italic 500 clamp(1.2rem, 1.6vw, 1.5rem)/1.3 var(--serif-it); color: var(--ink); max-width: 26ch; }
+.fdp-steps { position: absolute; z-index: 3; right: var(--gutter); bottom: 48px; display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.fdp-steps li { width: 34px; height: 3px; border-radius: 3px; background: rgba(30, 27, 75, .2); }
+.fdp-steps li.is-on { background: var(--ink); }
+
+/* ---------- 4 · LA BEAUTÉ QUI NOUS RESSEMBLE ---------- */
+.fdp-resemble { position: relative; padding: clamp(110px, 13vw, 180px) 0; background: var(--cream); overflow: hidden; }
+.fdp-resemble-flower { position: absolute; left: -12vw; bottom: -18vw; width: min(60vw, 640px); fill: var(--rose); opacity: .18; }
+.fdp-resemble-grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(40px, 7vw, 110px); align-items: center; }
+.fdp-accent-bar { display: block; width: 56px; height: 5px; margin-bottom: 28px; border-radius: 3px; background: var(--orange); }
+.fdp-resemble .fdp-h2 { margin-bottom: 14px; }
+.fdp-resemble-it { margin: 0 0 30px; font: italic 500 clamp(2rem, 3.6vw, 3.4rem)/1.05 var(--serif-it); color: var(--ink); }
+.fdp-resemble-copy p:not(.fdp-resemble-it) { max-width: 46ch; margin: 0 0 16px; font-size: 1.06rem; line-height: 1.75; color: var(--ink-2); }
+.fdp-resemble-copy .fdp-btn { margin-top: 14px; }
+.fdp-arch { position: relative; margin: 0; }
+.fdp-arch-disc { position: absolute; right: -6%; top: -6%; width: 42%; aspect-ratio: 1; border-radius: 50%; background: var(--peach); }
+.fdp-arch-frame { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 0; box-shadow: var(--shadow); }
+.fdp-arch-frame img { width: 100%; height: 112%; object-fit: cover; }
+
+/* ---------- 5 · ARABE (conservé, épuré) ---------- */
+.fdp-arabic { position: relative; background: var(--lime); }
+.fdp-arabic-stage { position: relative; min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 5vw; padding: 120px var(--gutter) 80px; overflow: hidden; }
+.fdp-ar-text { position: relative; z-index: 2; }
+.fdp-ar-words { list-style: none; margin: 0; padding: 0; display: grid; gap: .5vh; }
+.fdp-ar-words li { position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 22px; transition: opacity .6s cubic-bezier(.2,.7,.2,1); }
+.fdp-ar-words span { font: 800 clamp(4rem, 10vw, 9.5rem)/1.08 var(--arabic); color: var(--green-ar); }
+.fdp-ar-words em { order: -1; font: normal 400 clamp(.95rem, 1.3vw, 1.2rem)/1 var(--display); letter-spacing: .03em; color: #fff; background: var(--ink); padding: 7px 11px 6px; border-radius: 4px; }
+.fdp-anim .fdp-ar-words li { opacity: .22; }
+.fdp-anim .fdp-ar-words li.is-on { opacity: 1; }
+.fdp-ar-sub { margin: 28px 0 0; text-align: right; font: italic 500 clamp(1.2rem, 1.6vw, 1.5rem)/1.3 var(--serif-it); color: var(--green-ar); }
+.fdp-ar-gallery { position: relative; height: min(74vh, 700px); }
+.fdp-ar-frame { position: absolute; inset: 0 12% 0 12%; overflow: hidden; border-radius: 0; box-shadow: 0 30px 70px -30px rgba(15, 90, 78, .55); background: var(--green-ar); }
+.fdp-ar-shot { position: absolute; inset: 0; margin: 0; overflow: hidden; }
+.fdp-ar-shot > img:first-child { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+
+/* ---------- 6 · DÉFILEMENT HORIZONTAL ---------- */
+.fdp-hscroll { position: relative; background: var(--cream); }
+.fdp-hscroll-stage { height: 100vh; min-height: 600px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 34px; }
+.fdp-hscroll-head { padding: 0 var(--gutter); display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
+.fdp-hscroll-head .fdp-h2 { font-size: clamp(2.2rem, 4vw, 3.6rem); }
+.fdp-hscroll-track { display: flex; gap: 24px; padding: 0 var(--gutter); width: max-content; }
+.fdp-panel { position: relative; flex: none; width: 52vw; height: 64vh; border-radius: var(--r); overflow: hidden; background: var(--bg); box-shadow: var(--shadow); }
+.fdp-panel--tall { width: 34vw; }
+.fdp-panel img { position: absolute; inset: -4% 0; width: 100%; height: 108%; object-fit: cover; }
+.fdp-panel::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(30,27,75,0) 45%, rgba(30,27,75,.62)); pointer-events: none; }
+.fdp-panel-txt { position: absolute; z-index: 2; left: 7%; right: 7%; bottom: 6%; color: #fff; }
+.fdp-panel-name { display: block; font: 400 clamp(2.2rem, 4vw, 4.2rem)/.92 var(--display); text-transform: uppercase; }
+.fdp-panel-fact { display: block; margin-top: 10px; font: 500 .95rem/1.4 var(--sans); color: rgba(255,255,255,.92); }
+
+/* ---------- 7 · MARQUEE (sobre) ---------- */
+.fdp-marquee { padding: clamp(60px, 8vw, 110px) 0; background: var(--cream); overflow: hidden; border-block: 1px solid var(--line); }
+.fdp-mq { overflow: hidden; }
+.fdp-mq-track { display: flex; width: max-content; font: 400 clamp(2.6rem, 6vw, 5.6rem)/1.05 var(--display); text-transform: uppercase; white-space: nowrap; }
+.fdp-mq--a .fdp-mq-track { color: var(--ink); }
+.fdp-mq--b .fdp-mq-track { color: transparent; -webkit-text-stroke: 1.4px var(--ink); }
+.fdp-mq i { font-style: normal; display: inline-block; padding: 0 .4em; color: var(--pink); -webkit-text-stroke: 0; }
+
+/* ---------- 8 · LA GAMME (affiches pastel) ---------- */
+.fdp-range { position: relative; z-index: 1; background: var(--cream); padding: clamp(100px, 12vw, 160px) 0; }
+.fdp-range > .fdp-wrap { transform-origin: 50% 100%; }
+.fdp-range-veil { position: absolute; inset: 0; z-index: 3; background: var(--ink); opacity: 0; pointer-events: none; }
+.fdp-range-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 40px; margin-bottom: 48px; }
+.fdp-bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 480px; gap: 20px; }
+.fdp-tile { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--r); background: var(--bg); color: var(--ink); padding: 30px 32px; isolation: isolate; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.fdp-tile--0, .fdp-tile--5 { grid-column: span 2; }
+.fdp-tile:hover { transform: scale(1.012); }
+.fdp-tile::before { content: ""; position: absolute; z-index: -1; right: -16%; top: -20%; width: 64%; aspect-ratio: 1; background: #fff; opacity: .35;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M100 0c17 0 27 19 25 40 15-15 37-19 49-7s8 34-7 49c21-2 40 8 40 25s-19 27-40 25c15 15 19 37 7 49s-34 8-49-7c2 21-8 40-25 40s-27-19-25-40c-15 15-37 19-49 7s-8-34 7-49c-21 2-40-8-40-25s19-27 40-25C18 67 14 45 26 33s34-8 49 7C73 19 83 0 100 0z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M100 0c17 0 27 19 25 40 15-15 37-19 49-7s8 34-7 49c21-2 40 8 40 25s-19 27-40 25c15 15 19 37 7 49s-34 8-49-7c2 21-8 40-25 40s-27-19-25-40c-15 15-37 19-49 7s-8-34 7-49c-21 2-40-8-40-25s19-27 40-25C18 67 14 45 26 33s34-8 49 7C73 19 83 0 100 0z'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
+.fdp-tile:hover::before { transform: rotate(45deg); }
+.fdp-tile-count { font: italic 500 1.15rem/1 var(--serif-it); color: var(--ink-2); }
+.fdp-tile-title { margin: 10px 0 8px; max-width: 14ch; font: 400 clamp(2rem, 3vw, 3rem)/.92 var(--display); text-transform: uppercase; color: var(--ink); }
+.fdp-tile-names { margin: 0; max-width: 40ch; font-size: .88rem; line-height: 1.5; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.fdp-tile-shelf { position: absolute; left: 0; right: 0; bottom: 58px; height: 52%; display: flex; justify-content: center; align-items: flex-end; pointer-events: none; }
+.fdp-tile-shelf img { flex: none; height: 100%; width: auto; max-width: 30%; object-fit: contain; margin: 0 -2%; filter: drop-shadow(0 16px 16px rgba(30, 27, 75, .2));
+  transform: rotate(calc(var(--k) * 5deg)); transform-origin: 50% 100%; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.fdp-tile:not(.fdp-tile--0):not(.fdp-tile--5) .fdp-tile-shelf img:nth-child(n+4) { display: none; }
+.fdp-tile:not(.fdp-tile--0):not(.fdp-tile--5) .fdp-tile-shelf img { max-width: 40%; }
+.fdp-tile:not(.fdp-tile--0):not(.fdp-tile--5) .fdp-tile-names { display: none; }
+.fdp-tile:hover .fdp-tile-shelf img { transform: translateX(calc(var(--k) * 14px)) rotate(calc(var(--k) * 2deg)); }
+.fdp-tile-cta { margin-top: auto; font: 700 .92rem/1 var(--sans); color: var(--ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+
+/* ---------- 9 · UNIVERS SOCIAL ---------- */
+.fdp-social { position: relative; z-index: 2; box-shadow: 0 -50px 90px -40px rgba(30, 27, 75, .45); padding: clamp(100px, 12vw, 160px) 0 clamp(80px, 9vw, 120px); background: var(--paper); overflow: hidden; }
+.fdp-social-head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 30px; margin-bottom: 60px; }
+.fdp-masonry { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; width: min(1240px, calc(100% - 40px)); margin: 0 auto; }
+.fdp-col { display: grid; gap: 22px; align-content: start; }
+.fdp-col:nth-child(2) { margin-top: 90px; }
+.fdp-col img { display: block; width: 100%; border-radius: 0; }
+
+/* ---------- 10 · CTA B2B ---------- */
+.fdp-cta { background: var(--paper); padding: 0 0 110px; }
+.fdp-cta-inner { position: relative; overflow: hidden; border-radius: 36px; background: var(--ink); padding: clamp(52px, 7vw, 100px); color: #fff; }
+.fdp-cta-flower { position: absolute; right: -8%; bottom: -30%; width: 46%; fill: none; stroke: var(--lime); stroke-width: .5; opacity: .35; }
+.fdp-fill { position: relative; margin: 0 0 24px; max-width: 16ch; font: 400 clamp(2.6rem, 6vw, 5.6rem)/.92 var(--display); text-transform: uppercase; }
+.fdp-fill-base { display: block; color: rgba(255,255,255,.35); }
+.fdp-fill-top { position: absolute; inset: 0; color: var(--lime); clip-path: inset(0 0 0 0); }
+.fdp-cta-inner > p { position: relative; max-width: 44ch; margin: 0 0 36px; font-size: 1.08rem; line-height: 1.7; color: rgba(255,255,255,.86); }
+.fdp-cta-actions { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 28px; }
+.fdp-magnet { display: inline-grid; place-items: center; height: 64px; padding: 0 40px; border-radius: 999px; background: var(--lime); color: var(--ink); font: 700 1rem/1 var(--sans); }
+.fdp-magnet span { display: block; pointer-events: none; }
+.fdp-link-light { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
+
+/* =========================================================
+   PERFORMANCE DU SCROLL (ajout v10)
+   Tout ce qui bouge à chaque image du scroll reçoit sa propre couche GPU :
+   le navigateur déplace l'image déjà dessinée au lieu de tout redessiner.
+   Sans cela, les gros textes détourés (-webkit-text-stroke) et les mots
+   du manifeste étaient redessinés à chaque image : c'est ce qui saccadait.
+   Seulement quand le JS tourne (.fdp-anim), donc rien sans animation.
+   ========================================================= */
+.fdp-anim .fdp-hero-photo,
+.fdp-anim .fdp-flux,
+.fdp-anim .fdp-karaoke .k,
+.fdp-anim .fdp-manifest-flower,
+.fdp-anim .fdp-colors-words,
+.fdp-anim .fdp-bigword,
+.fdp-anim .fdp-colors-bg,
+.fdp-anim .fdp-card,
+.fdp-anim .fdp-arch-frame img,
+.fdp-anim .fdp-arch-disc,
+.fdp-anim .fdp-resemble-flower,
+.fdp-anim .fdp-ar-shot,
+.fdp-anim .fdp-hscroll-track,
+.fdp-anim .fdp-mq-track,
+.fdp-anim .fdp-col,
+.fdp-anim .fdp-cta-flower { will-change: transform, opacity; }
+/* les décors en filigrane n'ont pas besoin d'être précis : on évite leur repeinture */
+.fdp-anim .fdp-panel { contain: paint; }
+
+/* ---------- Lenis : obligatoire ----------
+   styles.css met scroll-behavior: smooth sur la page. Avec Lenis, le navigateur
+   et Lenis lissent le scroll en même temps : c'est ce qui donne l'effet « bloqué ». */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+html, body { scroll-snap-type: none !important; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 1100px) {
+  .fdp-bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 440px; }
+}
+@media (max-width: 767px) {
+  .fdp-flux { font-size: 46vw; }
+  .fdp-hero-script { margin-top: -6vw; }
+  .fdp-manifest-stage { min-height: 0; padding: 110px 20px 90px; gap: 36px; }
+  .fdp-mission { justify-self: start; }
+  .fdp-cards { width: 66vw; }
+  .fdp-bigword { font-size: 34vw; }
+  .fdp-colors-cap { left: 20px; bottom: 26px; max-width: 60vw; }
+  .fdp-steps { right: 20px; bottom: 34px; }
+  .fdp-steps li { width: 18px; }
+  .fdp-resemble-grid { grid-template-columns: 1fr; }
+  .fdp-arch { width: 86%; margin: 10px auto 0; }
+  .fdp-arabic-stage { grid-template-columns: 1fr; padding: 96px 20px 50px; gap: 26px; }
+  .fdp-ar-words span { font-size: 19vw; }
+  .fdp-ar-gallery { height: 44vh; }
+  /* carrousel natif à la place du défilement horizontal épinglé */
+  .fdp-hscroll-stage { height: auto; min-height: 0; padding: 90px 0 70px; }
+  .fdp-hscroll-track { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 14px; padding: 0 20px; }
+  .fdp-hscroll-track::-webkit-scrollbar { display: none; }
+  .fdp-panel, .fdp-panel--tall { width: 80vw; height: 60vh; scroll-snap-align: center; }
+  .fdp-bento { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -20px; padding: 0 20px 6px; scrollbar-width: none; }
+  .fdp-bento::-webkit-scrollbar { display: none; }
+  .fdp-tile { flex: 0 0 82vw; height: 440px; scroll-snap-align: center; }
+  .fdp-social-head { grid-template-columns: 1fr; }
+  .fdp-masonry { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .fdp-col { gap: 12px; }
+  .fdp-col:nth-child(3) { display: none; }
+  .fdp-col:nth-child(2) { margin-top: 50px; }
+  .fdp-cta { padding-bottom: 70px; }
+  /* sur téléphone, moins de couches GPU : seulement ce qui bouge vraiment */
+  .fdp-anim .fdp-col, .fdp-anim .fdp-hscroll-track, .fdp-anim .fdp-resemble-flower, .fdp-anim .fdp-cta-flower { will-change: auto; }
+}
+
+/* ---------- Mouvement réduit : tout à sa place finale ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .fdp-hero-photo { -webkit-mask: none; mask: none; }
+  .fdp-hero-title { position: absolute; bottom: 8vh; }
+  .fdp-flux { font-size: 24vw; }
+  .fdp-bigword:not(:first-child) { display: none; }
+  .fdp-colors-stage { height: auto; padding: 14vh 0; }
+  .fdp-cards { position: relative; left: auto; top: auto; transform: none; margin: 0 auto; display: grid; gap: 20px; width: min(80vw, 380px); aspect-ratio: auto; }
+  .fdp-card { position: relative; aspect-ratio: 4 / 5; }
+  .fdp-ar-shot:not(:first-child) { display: none; }
+  .fdp-hscroll-stage { height: auto; padding: 80px 0; }
+  .fdp-hscroll-track { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .fdp-tile, .fdp-tile::before, .fdp-tile-shelf img, .fdp-ar-words li { transition: none; }
+}

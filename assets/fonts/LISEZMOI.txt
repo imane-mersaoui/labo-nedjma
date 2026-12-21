@@ -1,0 +1,13 @@
+Polices du brandbook Flux de Passion
+====================================
+
+Place ici les fichiers de police fournis par l'agence, avec exactement ces noms
+(un seul format suffit, .woff2 de préférence) :
+
+  NeueCorp.woff2            (ou NeueCorp.otf)             -> titres
+  Qunetin.woff2             (ou Qunetin.otf / .ttf)       -> « de passion » manuscrit
+  DINNextArabicCond.woff2   (ou .otf / .ttf)              -> mots arabes
+  DastNevis.woff2           (ou .otf / .ttf)              -> manuscrit arabe
+
+Tant qu'un fichier manque, la page utilise une police de secours
+(Anton, Mrs Saint Delafield, Cairo, Aref Ruqaa).

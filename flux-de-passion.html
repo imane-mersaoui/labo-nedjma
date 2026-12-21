@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flux de Passion — Labo Nedjma</title>
+  <meta name="description" content="Flux de Passion : le soin de soi à la portée de tous. Colognes, savons, gels douche, shampooings et crèmes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Mrs+Saint+Delafield&family=Cairo:wght@800&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="assets/css/fdp-motion.css?v=11" />
+<style>[data-soon]{pointer-events:none;cursor:default;opacity:.45}</style>
+</head>
+<body class="theme-passion fdp-page">
+
+<!-- ================= HEADER ================= -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <p class="topbar-tag"><span class="star">★</span> <span class="hide-sm">Héritage parfumeur depuis 1963 · </span>Fabriqué en Algérie</p>
+    <div class="topbar-links">
+      <a href="tel:+21323920293" class="hide-sm">+213 23 92 02 93</a>
+      <a href="mailto:commercial@labo-nedjma.com" class="hide-sm">commercial@labo-nedjma.com</a>
+      <a href="mailto:commercial@labo-nedjma.com?subject=Demande%20distributeur" class="hide-sm">Espace Pro</a>
+      <div class="lang" aria-label="Langue">
+        <a href="#" class="is-active">FR</a><a href="#">EN</a><a href="#" lang="ar">ع</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a href="index.html" class="brand" aria-label="Labo Nedjma, accueil">
+      <img src="assets/logos/labo-nedjma.png" alt="Labo Nedjma — Laboratoires cosmétiques" width="200" height="60">
+    </a>
+
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="index.html#apropos" class="nav-link">Le Groupe</a>
+      <div class="nav-item has-mega">
+        <button class="nav-link is-active" type="button" aria-expanded="false" aria-controls="mega-marques">
+          Nos marques
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+        <div class="mega" id="mega-marques">
+          <div class="container mega-inner">
+            <a href="produits.html?marque=flux-care" class="mega-brand mb-care">
+              <span class="mega-img"><img src="assets/img/marque-flux-care.jpg" alt="" loading="lazy"></span>
+              <img class="mega-logo" src="assets/logos/flux-care.png" alt="Flux Care">
+              <span class="mega-txt">Soin capillaire, visage et hygiène. Un soin précis pour chaque besoin.</span>
+            </a>
+            <a href="produits.html?marque=flux-care-men" class="mega-brand mb-men">
+              <span class="mega-img"><img src="assets/img/marque-flux-care-men.jpg" alt="" loading="lazy"></span>
+              <img class="mega-logo" src="assets/logos/flux-care-men.png" alt="Flux Care Men Edition">
+              <span class="mega-txt">La gamme masculine : douche, cheveux, visage et déodorants.</span>
+            </a>
+            <a href="flux-de-passion.html" class="mega-brand mb-passion">
+              <span class="mega-img"><img src="assets/img/marque-flux-de-passion.jpg" alt="" loading="lazy"></span>
+              <img class="mega-logo" src="assets/logos/flux-de-passion.png" alt="Flux de Passion">
+              <span class="mega-txt">Le soin de soi, à la portée de tous : colognes, savons, gels douche.</span>
+            </a>
+            <div class="mega-side">
+              <p class="mega-title">Toutes nos marques</p>
+              <a href="index.html#marques">Flux Care</a>
+              <a href="index.html#marques">Flux Care Men Edition</a>
+              <a href="index.html#marques">Flux de Passion</a>
+              <a href="index.html#marques">Flux de Passion Homme</a>
+              <a href="index.html#marques">Dakkar · Dolfino · Pacific</a>
+              <a href="index.html#marques" class="mega-all">Voir le portefeuille →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="produits.html" class="nav-link">Produits</a>
+      <a href="index.html#savoirfaire" class="nav-link">Savoir-faire</a>
+      <a href="index.html#magazine" class="nav-link">Magazine</a>
+      <a href="#" aria-disabled="true" tabindex="-1" data-soon title="Bientôt disponible" class="nav-link">Carrière</a>
+      <a href="mailto:commercial@labo-nedjma.com" class="nav-link">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" type="button" aria-label="Rechercher" data-search-open>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m20 20-3.6-3.6" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>
+      </button>
+      <a href="mailto:commercial@labo-nedjma.com?subject=Demande%20distributeur" class="btn btn-primary btn-sm hide-md">Devenir distributeur</a>
+      <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" data-burger><span></span><span></span><span></span></button>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <div class="search-panel" data-search>
+    <form class="container search-form" action="produits.html">
+      <input type="search" name="q" placeholder="Rechercher un produit, une gamme, une marque…" aria-label="Rechercher">
+      <button class="btn btn-primary" type="submit">Rechercher</button>
+      <button class="icon-btn" type="button" aria-label="Fermer" data-search-close>✕</button>
+    </form>
+  </div>
+</header>
+
+<!-- Mobile drawer -->
+<div class="drawer" data-drawer aria-hidden="true">
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <img src="assets/logos/labo-nedjma.png" alt="Labo Nedjma" width="150">
+      <button class="icon-btn" type="button" aria-label="Fermer le menu" data-drawer-close>✕</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="index.html">Accueil</a>
+      <a href="index.html#apropos">Le Groupe</a>
+      <details>
+        <summary>Nos marques</summary>
+        <a href="produits.html?marque=flux-care"><img src="assets/logos/flux-care.png" alt="">Flux Care</a>
+        <a href="produits.html?marque=flux-care-men"><img src="assets/logos/flux-care-men.png" alt="">Flux Care Men Edition</a>
+        <a href="flux-de-passion.html"><img src="assets/logos/flux-de-passion.png" alt="">Flux de Passion</a>
+        <a href="index.html#marques">Toutes nos marques →</a>
+      </details>
+      <a href="produits.html">Produits</a>
+      <a href="index.html#savoirfaire">Savoir-faire</a>
+      <a href="index.html#magazine">Magazine</a>
+      <a href="#" aria-disabled="true" tabindex="-1" data-soon title="Bientôt disponible">Carrière</a>
+      <a href="mailto:commercial@labo-nedjma.com">Contact</a>
+    </nav>
+    <a href="mailto:commercial@labo-nedjma.com?subject=Demande%20distributeur" class="btn btn-primary btn-block">Devenir distributeur</a>
+    <a href="mailto:commercial@labo-nedjma.com?subject=Demande%20distributeur" class="btn btn-ghost btn-block">Espace Pro</a>
+    <p class="drawer-contact">commercial@labo-nedjma.com<br>+213 23 92 02 93</p>
+  </div>
+</div>
+
+<main class="fdp" id="fdp">
+
+  <!-- Forme de la marque, réutilisée en décor discret -->
+  <svg class="fdp-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="fdp-flower" viewBox="0 0 200 200"><path d="M100 0c17 0 27 19 25 40 15-15 37-19 49-7s8 34-7 49c21-2 40 8 40 25s-19 27-40 25c15 15 19 37 7 49s-34 8-49-7c2 21-8 40-25 40s-27-19-25-40c-15 15-37 19-49 7s-8-34 7-49c-21 2-40-8-40-25s19-27 40-25C18 67 14 45 26 33s34-8 49 7C73 19 83 0 100 0z"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ================= 1 · HERO ================= -->
+  <section class="fdp-hero" data-scene="hero">
+    <div class="fdp-hero-stage">
+      <div class="fdp-hero-photo">
+        <img src="assets/img/fdp/fdp-hero-rose-shampooing-large.webp" alt="Jeune femme allongée sur fond rose, un shampooing Flux de Passion à la main" fetchpriority="high">
+        <span class="fdp-shade" aria-hidden="true"></span>
+      </div>
+      <h1 class="fdp-hero-title">
+        <span class="fdp-flux" aria-hidden="true"><span>F</span><span>L</span><span>U</span><span>X</span></span>
+        <span class="fdp-hero-script" aria-hidden="true">de passion</span>
+        <span class="sr-only">Flux de Passion : le soin de soi, à la portée de tous</span>
+      </h1>
+      <nav class="breadcrumb fdp-crumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>/</span><a href="index.html#marques">Nos marques</a><span>/</span><span>Flux de Passion</span></nav>
+      <p class="fdp-hero-hint" aria-hidden="true">Faites défiler</p>
+    </div>
+  </section>
+
+  <!-- ================= 2 · MANIFESTE ================= -->
+  <section class="fdp-manifest" data-scene="manifest">
+    <div class="fdp-manifest-stage">
+      <svg class="fdp-manifest-flower" viewBox="0 0 200 200" aria-hidden="true"><use href="#fdp-flower"/></svg>
+      <h2 class="fdp-karaoke" data-karaoke>Le soin de soi, à la portée de tous.</h2>
+      <p class="fdp-mission">Des soins pour le corps et les cheveux qui lavent, embellissent et parfument, tous les jours.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3 · COULEURS (cartes empilées) ================= -->
+  <section class="fdp-colors" data-scene="colors" aria-label="Les couleurs de Flux de Passion">
+    <div class="fdp-colors-stage">
+      <div class="fdp-colors-words" aria-hidden="true">
+        <span class="fdp-bigword is-on">VOLUME</span>
+        <span class="fdp-bigword">SKIN!</span>
+        <span class="fdp-bigword">FIÈRE</span>
+        <span class="fdp-bigword fdp-ar" lang="ar" dir="rtl">مزيج طبيعي</span>
+      </div>
+      <div class="fdp-cards">
+        <figure class="fdp-card"><img src="assets/img/fdp/fdp-rose-shampooing-portrait.webp" alt="Jeune femme sur fond rose avec le shampooing Volume Effect" loading="lazy"></figure>
+        <figure class="fdp-card"><img src="assets/img/fdp/fdp-vert-gel-visage-portrait-2.webp" alt="Jeune femme sur fond vert, un pot de gel hydratant à la main" loading="lazy"></figure>
+        <figure class="fdp-card"><img src="assets/img/fdp/fdp-egerie-caftan-ciel.webp" alt="Égérie en caftan vert sur fond de ciel" loading="lazy"><img class="fdp-logo-mark" src="assets/logos/flux-de-passion.png" alt="" loading="lazy"></figure>
+        <figure class="fdp-card"><img src="assets/img/fdp/fdp-orange-deodorant-portrait.webp" alt="Jeune femme sur fond orange tendant un déodorant Flux de Passion" loading="lazy"></figure>
+      </div>
+      <p class="fdp-colors-cap" data-caption data-caps="Shampooing Volume Effect, pour cheveux fins.|Gel hydratant au concombre.|Tradition et modernité, ensemble.|Déodorant Rêve Floral, 48 h de protection.">Shampooing Volume Effect, pour cheveux fins.</p>
+      <ol class="fdp-steps" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li></ol>
+    </div>
+  </section>
+
+  <!-- ================= 4 · LA BEAUTÉ QUI NOUS RESSEMBLE ================= -->
+  <section class="fdp-resemble" data-scene="resemble">
+    <svg class="fdp-resemble-flower" viewBox="0 0 200 200" aria-hidden="true"><use href="#fdp-flower"/></svg>
+    <div class="fdp-wrap fdp-resemble-grid">
+      <div class="fdp-resemble-copy">
+        <span class="fdp-accent-bar" aria-hidden="true"></span>
+        <h2 class="fdp-h2" data-lines><span class="ln"><span>La beauté</span></span><span class="ln"><span>qui nous</span></span><span class="ln"><span>ressemble</span></span></h2>
+        <p class="fdp-resemble-it" data-fade>solaire, audacieuse et fière</p>
+        <p data-fade>Flux de Passion aussi : des couleurs franches, des formes affirmées, la tradition et la modernité ensemble.</p>
+        <p data-fade>La femme algérienne d'aujourd'hui n'a pas à choisir entre son khamsa et ses lunettes oversized. Elle porte les deux.</p>
+        <a href="produits.html?marque=flux-de-passion" class="fdp-btn" data-fade>Voir la gamme</a>
+      </div>
+      <figure class="fdp-arch">
+        <span class="fdp-arch-disc" aria-hidden="true"></span>
+        <div class="fdp-arch-frame" data-reveal><img src="assets/img/fdp/fdp-orange-deodorant-portrait.webp" alt="Jeune femme en orange, lunettes de soleil, déodorant Flux de Passion à la main" loading="lazy" data-cursor></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= 5 · الجمال · الثقة · التجدد ================= -->
+  <section class="fdp-arabic" data-scene="arabic" aria-label="Beauté, confiance, renouveau">
+    <div class="fdp-arabic-stage">
+      <div class="fdp-ar-text">
+        <ul class="fdp-ar-words">
+          <li class="is-on"><span lang="ar" dir="rtl">الجمال</span><em lang="en">BEAUTY</em></li>
+          <li><span lang="ar" dir="rtl">الثقة</span><em lang="en">CONFIDENCE</em></li>
+          <li><span lang="ar" dir="rtl">التجدد</span><em lang="en">RENEWAL</em></li>
+        </ul>
+        <p class="fdp-ar-sub">Beauté, confiance, renouveau.</p>
+      </div>
+      <div class="fdp-ar-gallery">
+        <div class="fdp-ar-frame">
+          <figure class="fdp-ar-shot"><img src="assets/img/fdp/fdp-egerie-caftan-ciel.webp" alt="Égérie Flux de Passion en caftan traditionnel" loading="lazy"><img class="fdp-logo-mark" src="assets/logos/flux-de-passion.png" alt="" loading="lazy"></figure>
+          <figure class="fdp-ar-shot"><img src="assets/img/fdp/fdp-vert-gel-visage-portrait-2.webp" alt="Jeune femme souriante avec un gel hydratant Flux de Passion" loading="lazy"></figure>
+          <figure class="fdp-ar-shot"><img src="assets/img/fdp/fdp-rose-shampooing-portrait.webp" alt="Jeune femme sur fond rose avec un shampooing Flux de Passion" loading="lazy"></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6 · DÉFILEMENT HORIZONTAL ================= -->
+  <section class="fdp-hscroll" data-scene="hscroll" aria-label="Nos produits en images">
+    <div class="fdp-hscroll-stage">
+      <div class="fdp-hscroll-head">
+        <h2 class="fdp-h2">Nos produits</h2>
+        <a href="produits.html?marque=flux-de-passion" class="fdp-btn fdp-btn--ghost">Voir le catalogue</a>
+      </div>
+      <div class="fdp-hscroll-track">
+        <article class="fdp-panel" style="--bg:#DCCBFA"><img src="assets/img/fdp/fdp-colognes-violet-large.webp" alt="Flacons d'eau de Cologne Flux de Passion sur fond violet" loading="lazy" data-cursor><p class="fdp-panel-txt"><span class="fdp-panel-name">Eaux de Cologne</span><span class="fdp-panel-fact">Fleur de cerisier, fleur d'oranger, fraîcheur de citron, lavande, thé vert.</span></p></article>
+        <article class="fdp-panel fdp-panel--tall" style="--bg:#45B8F0"><img src="assets/img/fdp/fdp-deodorants-bleu.webp" alt="Trois déodorants Flux de Passion sur fond bleu" loading="lazy" data-cursor><p class="fdp-panel-txt"><span class="fdp-panel-name">Déodorants</span><span class="fdp-panel-fact">48 h de protection, 0 % sels d'aluminium.</span></p></article>
+        <article class="fdp-panel fdp-panel--tall" style="--bg:#F2A7B8"><img src="assets/img/fdp/fdp-gel-douche-fraise.webp" alt="Gel douche exfoliant Flux de Passion à la fraise" loading="lazy" data-cursor><p class="fdp-panel-txt"><span class="fdp-panel-name">Gel douche Fraise</span><span class="fdp-panel-fact">Exfoliant, 265 ml.</span></p></article>
+        <article class="fdp-panel fdp-panel--tall" style="--bg:#C1E0BC"><img src="assets/img/fdp/fdp-gel-douche-poire.webp" alt="Gel douche Flux de Passion à la poire" loading="lazy" data-cursor><p class="fdp-panel-txt"><span class="fdp-panel-name">Gel douche Poire</span><span class="fdp-panel-fact">0 % paraben, 0 % silicone.</span></p></article>
+        <!-- Emplacement prévu : ajoutez assets/img/fdp/fdp-levitation-gel.webp et le panneau s'affiche -->
+        <article class="fdp-panel fdp-panel--tall" style="--bg:#F7A363"><img src="assets/img/fdp/fdp-levitation-gel.webp" alt="Gel douche Flux de Passion" loading="lazy" data-cursor onerror="this.closest('.fdp-panel').remove()"><p class="fdp-panel-txt"><span class="fdp-panel-name">Gel douche</span></p></article>
+        <article class="fdp-panel" style="--bg:#DCCBFA"><img src="assets/img/fdp/fdp-colognes-empilees-violet.webp" alt="Eaux de Cologne Flux de Passion empilées sur fond violet" loading="lazy" data-cursor><p class="fdp-panel-txt"><span class="fdp-panel-name">Colognes</span><span class="fdp-panel-fact">En vaporisateur.</span></p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 7 · MARQUEE ================= -->
+  <section class="fdp-marquee" aria-label="Nos familles de produits : colognes, savons, gels douche, shampooings, crèmes, déodorants">
+    <div class="fdp-mq fdp-mq--a" aria-hidden="true"><div class="fdp-mq-track"><span>Colognes<i>✿</i>Savons<i>✿</i>Gels douche<i>✿</i>Shampooings<i>✿</i>Crèmes<i>✿</i>Déodorants<i>✿</i></span><span>Colognes<i>✿</i>Savons<i>✿</i>Gels douche<i>✿</i>Shampooings<i>✿</i>Crèmes<i>✿</i>Déodorants<i>✿</i></span></div></div>
+    <div class="fdp-mq fdp-mq--b" aria-hidden="true"><div class="fdp-mq-track"><span>Colognes<i>✿</i>Savons<i>✿</i>Gels douche<i>✿</i>Shampooings<i>✿</i>Crèmes<i>✿</i>Déodorants<i>✿</i></span><span>Colognes<i>✿</i>Savons<i>✿</i>Gels douche<i>✿</i>Shampooings<i>✿</i>Crèmes<i>✿</i>Déodorants<i>✿</i></span></div></div>
+  </section>
+
+  <!-- ================= 8 · LA GAMME ================= -->
+  <section class="fdp-range" data-scene="range" id="gamme">
+    <div class="fdp-range-veil" aria-hidden="true"></div>
+    <div class="fdp-wrap">
+      <div class="fdp-range-head">
+        <h2 class="fdp-h2" data-lines><span class="ln"><span>Tout pour le soin</span></span><span class="ln"><span>de la famille</span></span></h2>
+        <a href="produits.html?marque=flux-de-passion" class="fdp-btn fdp-btn--ghost">Toute la gamme</a>
+      </div>
+      <div class="fdp-bento" data-fdp-bento></div>
+    </div>
+  </section>
+
+  <!-- ================= 9 · UNIVERS SOCIAL ================= -->
+  <section class="fdp-social" data-scene="social">
+    <div class="fdp-wrap fdp-social-head">
+      <h2 class="fdp-h2" data-lines><span class="ln"><span>Des couleurs vives,</span></span><span class="ln"><span>des parfums gourmands</span></span></h2>
+    </div>
+    <div class="fdp-masonry">
+      <div class="fdp-col" data-speed="-50">
+        <img src="assets/img/fdp/fdp-social-shower-routine.webp" alt="Visuel Flux de Passion : « Tell us about your shower routine »" loading="lazy" data-cursor>
+        <img src="assets/img/fdp/fdp-orange-deodorant-large.webp" alt="Jeune femme sur fond orange avec un déodorant" loading="lazy" data-cursor>
+      </div>
+      <div class="fdp-col" data-speed="35">
+        <img src="assets/img/fdp/fdp-social-beaute-confiance-renouveau.webp" alt="Visuel Flux de Passion : beauté, confiance, renouveau, en arabe" loading="lazy" data-cursor>
+        <img src="assets/img/fdp/fdp-vert-gel-visage-portrait.webp" alt="Jeune femme avec un gel hydratant sur fond vert" loading="lazy" data-cursor>
+      </div>
+      <div class="fdp-col" data-speed="-25">
+        <img src="assets/img/fdp/fdp-hero-rose-shampooing-large.webp" alt="Jeune femme sur fond rose avec un shampooing" loading="lazy" data-cursor>
+        <img src="assets/img/fdp/fdp-gel-douche-fraise.webp" alt="Gel douche exfoliant à la fraise" loading="lazy" data-cursor>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 10 · CTA B2B ================= -->
+  <section class="fdp-cta" data-scene="cta">
+    <div class="fdp-wrap">
+      <div class="fdp-cta-inner">
+        <svg class="fdp-cta-flower" viewBox="0 0 200 200" aria-hidden="true"><use href="#fdp-flower"/></svg>
+        <h2 class="fdp-fill"><span class="fdp-fill-base">Distributeurs, grossistes, export : parlons&#8209;en.</span><span class="fdp-fill-top" aria-hidden="true">Distributeurs, grossistes, export : parlons&#8209;en.</span></h2>
+        <p>Notre équipe commerciale répond aux distributeurs, aux grossistes et aux importateurs.</p>
+        <div class="fdp-cta-actions">
+          <a href="mailto:commercial@labo-nedjma.com?subject=Demande%20distributeur" class="fdp-magnet"><span>Nous contacter</span></a>
+          <a href="produits.html" class="fdp-link-light">Voir les produits</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="f-brand">
+        <img src="assets/logos/labo-nedjma-blanc.png" alt="Labo Nedjma" width="190">
+        <p>Laboratoires cosmétiques algériens. Formulation, fabrication et conditionnement en Algérie depuis plus de 40 ans.</p>
+        <form class="f-news" data-news>
+          <label for="news">Recevez nos nouveautés</label>
+          <div><input id="news" type="email" placeholder="Votre e-mail" required><button class="btn btn-gold btn-sm" type="submit">OK</button></div>
+        </form>
+      </div>
+      <div class="f-col">
+        <h4>Nos marques</h4>
+        <a href="produits.html?marque=flux-care">Flux Care</a>
+        <a href="produits.html?marque=flux-care-men">Flux Care Men Edition</a>
+        <a href="flux-de-passion.html">Flux de Passion</a>
+        <a href="index.html#marques">Toutes nos marques</a>
+      </div>
+      <div class="f-col">
+        <h4>Le groupe</h4>
+        <a href="index.html#apropos">Notre histoire</a>
+        <a href="index.html#savoirfaire">Qualité &amp; savoir-faire</a>
+        <a href="#" aria-disabled="true" tabindex="-1" data-soon title="Bientôt disponible">Carrière</a>
+        <a href="index.html#magazine">Magazine</a>
+      </div>
+      <div class="f-col">
+        <h4>Contact</h4>
+        <p><strong>Siège</strong><br>4<sup>e</sup> lot, n°11, Douéra, Alger</p>
+        <p><strong>Direction commerciale</strong><br>Zone industrielle d'Oued Smar, Alger</p>
+        <p><a href="tel:+21323920293">+213 23 92 02 93 / 94</a><br><a href="mailto:commercial@labo-nedjma.com">commercial@labo-nedjma.com</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Labo Nedjma — Laboratoires cosmétiques. Tous droits réservés.</span>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M5 9h3v11H5zM6.5 4a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM10 9h3v1.6c.5-.9 1.6-1.8 3.3-1.8 3 0 3.7 2 3.7 4.6V20h-3v-5.6c0-1.4 0-3-1.9-3s-2.1 1.4-2.1 2.9V20h-3z" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M15 3c.4 2.4 1.9 3.9 4 4.1v3.1a7 7 0 0 1-4-1.3V15a6 6 0 1 1-6-6v3.2A2.8 2.8 0 1 0 12 15V3z" fill="currentColor"/></svg></a>
+      </div>
+      <span>#labonedjma</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="assets/data/produits.js?v=3"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<!-- ================= Animations Flux de Passion ================= -->
+<script>
+/* =========================================================
+   Flux de Passion — animations (v11 : scroll fluide)
+   GSAP 3 + ScrollTrigger + Lenis, chargés par CDN plus haut.
+
+   Corrections de fluidité par rapport à la v9 :
+   - Manifeste : plus épinglé. Les mots s'allument pendant qu'on passe,
+     la page ne s'arrête plus entre le hero et les couleurs.
+   - Épinglages plus courts : hero 90 %, couleurs 110 %, arabe 100 %.
+   - Défilement horizontal : distance de scroll = largeur réelle de la bande
+     (avant : 120 % fixe, la bande filait trop vite et paraissait saccader).
+   - Tout ce qui bouge à chaque image a sa couche GPU (voir le CSS
+     « PERFORMANCE DU SCROLL ») : plus de gros textes redessinés en continu.
+   - Animations « une seule fois » (titres, fondus) : once: true, elles ne
+     se recalculent plus pendant tout le reste du scroll.
+
+   Règles suivies partout :
+   - on n'anime que transform, opacity et clip-path ;
+   - aucune lecture de dimensions à chaque image (mesures au refresh seulement) ;
+   - Lenis seulement sur ordinateur, synchronisé avec ScrollTrigger via gsap.ticker ;
+   - prefers-reduced-motion : rien n'est animé, tout est à sa place finale (CSS).
+   ========================================================= */
+(() => {
+  const root = document.getElementById("fdp");
+  if (!root || !window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+
+  const $ = (s, r = root) => r.querySelector(s);
+  const $$ = (s, r = root) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isTouch = matchMedia("(pointer: coarse)").matches;
+  const EASE = "expo.out";
+
+  /* ---------- Curseur « Voir » sur les images (curseur créé par script.js) ---------- */
+  addEventListener("load", () => {
+    const cur = document.querySelector(".cursor");
+    if (!cur) return;
+    $$("[data-cursor]").forEach(el => {
+      el.addEventListener("mouseenter", () => cur.classList.add("is-view"));
+      el.addEventListener("mouseleave", () => cur.classList.remove("is-view"));
+    });
+  });
+
+  if (reduce) return;
+  root.classList.add("fdp-anim");   // active les couches GPU du CSS
+
+  /* ---------- Défilement fluide : Lenis (ordinateur uniquement) ---------- */
+  let lenis = null;
+  if (window.Lenis && !isTouch) {
+    // scroll-behavior: smooth (styles.css) + Lenis = deux lissages qui se battent : on le coupe
+    document.documentElement.style.scrollBehavior = "auto";
+    lenis = new Lenis({ lerp: 0.14, smoothWheel: true, wheelMultiplier: 1 });
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll("[data-drawer], [data-search], .mega").forEach(el => el.setAttribute("data-lenis-prevent", ""));
+  }
+  const SCRUB = lenis ? true : 0.6;          // Lenis lisse déjà : pas de double lissage
+  const PIN = { anticipatePin: 1, invalidateOnRefresh: true };
+
+  /* ---------- Vitesse de défilement lissée (pour les marquees) ---------- */
+  const velST = lenis ? null : ScrollTrigger.create({ start: 0, end: "max" });
+  let velocity = 0;
+  gsap.ticker.add(() => {
+    const v = lenis ? lenis.velocity * 60 : velST.getVelocity();
+    velocity += (v - velocity) * 0.12;
+  });
+
+  /* ---------- Outils de révélation (une seule fois, puis plus rien à calculer) ---------- */
+  $$("[data-lines]").forEach(h => {
+    gsap.fromTo(h.querySelectorAll(".ln > span"),
+      { clipPath: "inset(0 0 100% 0)", yPercent: 60 },
+      { clipPath: "inset(0 0 0% 0)", yPercent: 0, duration: 1.3, ease: EASE, stagger: 0.1,
+        scrollTrigger: { trigger: h, start: "top 82%", once: true } });
+  });
+  $$("[data-fade]").forEach((el, i) => {
+    gsap.from(el, { opacity: 0, y: 18, duration: 1.1, ease: "power3.out", delay: (i % 4) * 0.08,
+      scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+  });
+
+  /* ---------- Préparation du DOM (une seule fois) ---------- */
+  const kar = $("[data-karaoke]");
+  if (kar) kar.innerHTML = kar.textContent.trim().split(/\s+/).map(w => `<span class="k">${w}</span>`).join(" ");
+
+  // Scène 3 : quatre calques pastel superposés, fondus en opacité
+  const stage = $(".fdp-colors-stage");
+  const pastels = ["#F2A7B8", "#C1E0BC", "#45B8F0", "#F7A363"];
+  const frag = document.createDocumentFragment();
+  const bgs = pastels.map((c, i) => {
+    const d = document.createElement("div");
+    d.className = "fdp-colors-bg";
+    d.style.background = c;
+    d.style.opacity = i ? 0 : 1;
+    frag.appendChild(d);
+    return d;
+  });
+  stage.prepend(frag);
+  const cap = $("[data-caption]");
+  const caps = cap ? cap.dataset.caps.split("|") : [];
+
+  const mm = gsap.matchMedia();
+  mm.add({ desk: "(min-width: 768px)", mob: "(max-width: 767px)" }, ctx => {
+    const { desk } = ctx.conditions;
+
+    /* ---------- 1 · HERO : FLUX lettre par lettre, la fleur s'ouvre au scroll ---------- */
+    const hero = $(".fdp-hero");
+    const photo = $(".fdp-hero-photo");
+    const photoImg = photo.querySelector("img");
+    const sx = gsap.quickSetter(photo, "scaleX"), sy = gsap.quickSetter(photo, "scaleY");
+    const ix = gsap.quickSetter(photoImg, "scaleX"), iy = gsap.quickSetter(photoImg, "scaleY");
+    const flower = { s: 0.34 };
+    const applyFlower = () => { sx(flower.s); sy(flower.s); ix(1 / flower.s); iy(1 / flower.s); };
+    applyFlower();
+
+    gsap.timeline({ defaults: { ease: EASE } })
+      .fromTo(".fdp-flux > span", { yPercent: 105, clipPath: "inset(0 0 100% 0)" }, { yPercent: 0, clipPath: "inset(0 0 0% 0)", duration: 1.4, stagger: 0.08 })
+      .fromTo(".fdp-hero-script", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.8, ease: "power2.inOut" }, "-=.9")
+      .from(photo, { opacity: 0, duration: 1.4 }, "<");
+
+    gsap.timeline({ scrollTrigger: { trigger: hero, start: "top top", end: desk ? "+=70%" : "+=50%", pin: true, scrub: SCRUB, ...PIN } })
+      .to(flower, { s: 3.2, ease: "none", onUpdate: applyFlower }, 0)
+      .to(".fdp-flux", { scale: 2.6, opacity: 0, ease: "none" }, 0)
+      .to(".fdp-hero-script", { opacity: 0, ease: "none", duration: 0.35 }, 0)
+      .to(".fdp-hero-hint, .fdp-crumb", { opacity: 0, ease: "none", duration: 0.2 }, 0);
+
+    /* ---------- 2 · MANIFESTE : plus épinglé, les mots s'allument pendant le passage ---------- */
+    gsap.timeline({ scrollTrigger: { trigger: ".fdp-manifest", start: "top 70%", end: "bottom 75%", scrub: SCRUB } })
+      .fromTo(".fdp-karaoke .k", { opacity: 0.14 }, { opacity: 1, stagger: 0.12, ease: "none" })
+      .fromTo(".fdp-mission", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "none" }, "-=0.3")
+      .to(".fdp-manifest-flower", { rotation: 60, ease: "none", duration: 1.8 }, 0);
+
+    /* ---------- 3 · COULEURS : 4 étapes, fonds pastel, cartes qui s'empilent ---------- */
+    const cards = $$(".fdp-card"), words = $$(".fdp-bigword"), dots = $$(".fdp-steps li");
+    gsap.set(cards.slice(1), { xPercent: 130, rotation: 10, opacity: 0 });
+    gsap.set(words, { opacity: 0 });
+    gsap.set(words[0], { opacity: 1 });
+    let step = 0;
+    const tl3 = gsap.timeline({ defaults: { ease: "none" },
+      scrollTrigger: { trigger: ".fdp-colors", start: "top top", end: desk ? "+=90%" : "+=70%", pin: stage, scrub: SCRUB, ...PIN,
+        onUpdate: s => {
+          const i = Math.min(3, Math.floor(s.progress * 4));
+          if (i === step) return;
+          step = i;
+          dots.forEach((d, k) => d.classList.toggle("is-on", k === i));
+          if (cap) { cap.textContent = caps[i] || ""; gsap.fromTo(cap, { opacity: 0 }, { opacity: 1, duration: 0.5, overwrite: true }); }
+        } } });
+    for (let i = 1; i < 4; i++) {
+      const at = i - 1;
+      tl3.to(bgs[i], { opacity: 1, duration: 0.3 }, at + 0.3)
+        .to(cards[i], { opacity: 1, duration: 0.15 }, at)
+        .to(cards[i], { xPercent: 0, rotation: 0, duration: 0.7, ease: "power3.out" }, at)
+        .to(cards.slice(0, i), { rotation: k => -5 - (i - 1 - k) * 3, scale: k => 1 - (i - k) * 0.04, duration: 0.8 }, at)
+        .to(words[i - 1], { opacity: 0, duration: 0.35 }, at + 0.1)
+        .fromTo(words[i], { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.5 }, at + 0.4);
+    }
+    tl3.fromTo(".fdp-colors-words", { xPercent: 3 }, { xPercent: -3, duration: 3 }, 0);
+
+    /* ---------- 4 · LA BEAUTÉ QUI NOUS RESSEMBLE : arche révélée, parallaxe légère ---------- */
+    gsap.fromTo(".fdp-arch-frame", { clipPath: "inset(100% 0% 0% 0% )" },
+      { clipPath: "inset(0% 0% 0% 0% )", duration: 1.6, ease: EASE,
+        scrollTrigger: { trigger: ".fdp-arch", start: "top 80%", once: true } });
+    gsap.fromTo(".fdp-arch-frame img", { yPercent: -8 }, { yPercent: 0, ease: "none",
+      scrollTrigger: { trigger: ".fdp-resemble", start: "top bottom", end: "bottom top", scrub: SCRUB } });
+    gsap.fromTo(".fdp-arch-disc", { scale: 0.7 }, { scale: 1.05, ease: "none",
+      scrollTrigger: { trigger: ".fdp-resemble", start: "top bottom", end: "bottom top", scrub: SCRUB } });
+    gsap.to(".fdp-resemble-flower", { rotation: 45, ease: "none",
+      scrollTrigger: { trigger: ".fdp-resemble", start: "top bottom", end: "bottom top", scrub: SCRUB } });
+
+    /* ---------- 5 · ARABE : un mot s'allume, une photo monte dans le cadre ---------- */
+    const arItems = $$(".fdp-ar-words li");
+    const shots = $$(".fdp-ar-shot");
+    gsap.set(shots.slice(1), { yPercent: 100 });
+    gsap.set(shots.slice(1).map(s => s.querySelector("img")), { yPercent: -30, scale: 1.12 });
+    let arStep = 0;
+    const tl5 = gsap.timeline({ defaults: { ease: "none" },
+      scrollTrigger: { trigger: ".fdp-arabic", start: "top top", end: desk ? "+=80%" : "+=60%", pin: ".fdp-arabic-stage", scrub: SCRUB, ...PIN,
+        onUpdate: s => {
+          const i = Math.min(2, Math.floor(s.progress * 3));
+          if (i === arStep) return;
+          arStep = i;
+          arItems.forEach((li, k) => li.classList.toggle("is-on", k === i));
+        } } });
+    shots.slice(1).forEach((s, k) => {
+      const at = k + 0.7;
+      tl5.to(s, { yPercent: 0, duration: 0.6, ease: "power2.inOut" }, at)
+        .to(s.querySelector("img"), { yPercent: 0, scale: 1, duration: 0.6, ease: "power2.inOut" }, at);
+    });
+
+    /* ---------- 6 · DÉFILEMENT HORIZONTAL (ordinateur) ----------
+       La distance de scroll suit la largeur réelle de la bande : 1 px de scroll
+       = 1 px de déplacement, c'est ce qui donne une sensation fluide. */
+    if (desk) {
+      const track = $(".fdp-hscroll-track");
+      let dist = 0;
+      const measure = () => (dist = Math.max(0, track.scrollWidth - innerWidth));   // au refresh seulement
+      measure();
+      ScrollTrigger.addEventListener("refreshInit", measure);
+      const move = gsap.to(track, { x: () => -dist, ease: "none",
+        scrollTrigger: { trigger: ".fdp-hscroll", start: "top top", end: () => "+=" + Math.round(dist * 0.8), pin: ".fdp-hscroll-stage", scrub: SCRUB, ...PIN } });
+      $$(".fdp-panel").forEach(panel => {
+        gsap.fromTo(panel.querySelector(".fdp-panel-txt"), { xPercent: 14 }, { xPercent: -6, ease: "none",
+          scrollTrigger: { trigger: panel, containerAnimation: move, start: "left right", end: "right left", scrub: true } });
+        gsap.fromTo(panel.querySelector("img"), { xPercent: -4 }, { xPercent: 4, ease: "none",
+          scrollTrigger: { trigger: panel, containerAnimation: move, start: "left right", end: "right left", scrub: true } });
+      });
+
+      /* ---------- 9 · colonnes à vitesses différentes ---------- */
+      $$(".fdp-col").forEach(col => {
+        gsap.fromTo(col, { y: -(+col.dataset.speed) }, { y: +col.dataset.speed, ease: "none",
+          scrollTrigger: { trigger: ".fdp-masonry", start: "top bottom", end: "bottom top", scrub: SCRUB } });
+      });
+    }
+
+    /* ---------- 8 → 9 · la galerie monte par-dessus la gamme (effet « stacking ») ----------
+       La gamme reste figée quand son bas touche le bas de l'écran ; la galerie glisse
+       par-dessus pendant que la gamme recule (scale) et s'assombrit (voile en opacité). */
+    const range = $(".fdp-range");
+    ScrollTrigger.create({ trigger: range, start: "bottom bottom", end: () => "+=" + innerHeight,
+      pin: true, pinSpacing: false, ...PIN });
+    gsap.timeline({ scrollTrigger: { trigger: ".fdp-social", start: "top bottom", end: "top top", scrub: SCRUB } })
+      .fromTo(range.querySelector(".fdp-wrap"), { scale: 1, y: 0 }, { scale: desk ? 0.9 : 0.94, y: desk ? -40 : -20, ease: "none" }, 0)
+      .fromTo(range.querySelector(".fdp-range-veil"), { opacity: 0 }, { opacity: 0.55, ease: "none" }, 0);
+  });
+
+  /* ---------- 7 · MARQUEES : accélèrent avec le scroll, s'inversent quand on remonte ---------- */
+  const mqs = $$(".fdp-mq").map((mq, i) => {
+    const track = mq.querySelector(".fdp-mq-track");
+    const m = { track, base: i === 0 ? -1 : 1, x: 0, half: 0, visible: false, set: gsap.quickSetter(track, "x", "px") };
+    ScrollTrigger.create({ trigger: mq, start: "top bottom", end: "bottom top", onToggle: st => (m.visible = st.isActive) });
+    return m;
+  });
+  const measureMq = () => mqs.forEach(m => (m.half = m.track.scrollWidth / 2));
+  measureMq();
+  ScrollTrigger.addEventListener("refresh", measureMq);
+  let mqDir = 1;
+  gsap.ticker.add(() => {
+    if (velocity > 20) mqDir = 1; else if (velocity < -20) mqDir = -1;
+    const stepX = 0.6 + Math.min(Math.abs(velocity) * 0.005, 10);
+    for (const m of mqs) {
+      if (!m.visible || !m.half) continue;
+      m.x += m.base * mqDir * stepX;
+      if (m.x <= -m.half) m.x += m.half;
+      if (m.x > 0) m.x -= m.half;
+      m.set(m.x);
+    }
+  });
+
+  /* ---------- 10 · CTA : le titre se remplit de citron (clip-path), bouton magnétique ---------- */
+  gsap.fromTo(".fdp-fill-top", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", ease: "none",
+    scrollTrigger: { trigger: ".fdp-cta", start: "top 80%", end: "center 50%", scrub: SCRUB } });
+  gsap.to(".fdp-cta-flower", { rotation: 40, ease: "none",
+    scrollTrigger: { trigger: ".fdp-cta", start: "top bottom", end: "bottom top", scrub: SCRUB } });
+  const mag = $(".fdp-magnet");
+  if (mag && matchMedia("(hover: hover)").matches) {
+    const xTo = gsap.quickTo(mag, "x", { duration: 0.6, ease: "power3.out" });
+    const yTo = gsap.quickTo(mag, "y", { duration: 0.6, ease: "power3.out" });
+    const inner = mag.querySelector("span");
+    const ixTo = gsap.quickTo(inner, "x", { duration: 0.6, ease: "power3.out" });
+    const iyTo = gsap.quickTo(inner, "y", { duration: 0.6, ease: "power3.out" });
+    let rect = null;
+    mag.addEventListener("mouseenter", () => (rect = mag.getBoundingClientRect()));   // mesuré une fois par survol
+    mag.addEventListener("mousemove", e => {
+      if (!rect) return;
+      const dx = e.clientX - rect.left - rect.width / 2, dy = e.clientY - rect.top - rect.height / 2;
+      xTo(dx * 0.3); yTo(dy * 0.3); ixTo(dx * 0.12); iyTo(dy * 0.12);
+    });
+    mag.addEventListener("mouseleave", () => { rect = null; xTo(0); yTo(0); ixTo(0); iyTo(0); });
+  }
+
+  /* ---------- Recalcul après images, polices et affiches de la gamme ---------- */
+  let refreshTimer;
+  const refresh = () => { clearTimeout(refreshTimer); refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 150); };
+  addEventListener("load", refresh);
+  if (document.fonts) document.fonts.ready.then(refresh);
+  const bento = document.querySelector("[data-fdp-bento]");
+  if (bento && "ResizeObserver" in window) {
+    let lastH = 0;
+    new ResizeObserver(([entry]) => {
+      const h = Math.round(entry.contentRect.height);
+      if (Math.abs(h - lastH) > 2) { lastH = h; refresh(); }
+    }).observe(bento);
+  }
+})();
+</script>
+<script src="assets/js/fdp-gamme.js?v=2"></script>
+</body>
+</html>
