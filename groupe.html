@@ -281,6 +281,22 @@ html.lenis, html.lenis body { height: auto; }
 .gx-shot--low .gx-mask, .gx-card--c .gx-mask { border-radius: var(--gx-arch); }
 .gx-mask img { border-radius: 0 !important; }
 .gx-map { overflow: hidden; }
+
+/* v6 ouverture : 5 photos de même dimension, légende dans le cadre */
+.gx-strip { grid-template-columns: repeat(5, 1fr); align-items: stretch; }
+.gx-card { position: relative; }
+.gx-card img, .gx-card--a img, .gx-card--b img, .gx-card--c img, .gx-card--d img, .gx-card--e img { height: clamp(300px, 32vw, 460px); border-radius: var(--gx-r); }
+.gx-card .gx-mask, .gx-card--c .gx-mask { border-radius: var(--gx-r); }
+.gx-card .gx-mask::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 8, 74, 0) 55%, rgba(0, 8, 74, .55) 100%); pointer-events: none; }
+.gx-card .gx-mask { position: relative; }
+.gx-card figcaption { position: absolute; z-index: 2; left: 14px; right: 14px; bottom: 14px; margin: 0; display: inline-flex; align-items: center; gap: 10px; right: auto;
+  padding: 11px 18px 11px 14px; border-radius: 999px; background: rgba(255, 253, 249, .92); color: var(--gx-ink);
+  font: 600 .82rem/1 var(--sans, "DM Sans", sans-serif); letter-spacing: .01em; }
+.gx-card figcaption::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--gx-gold); }
+@media (max-width: 900px) {
+  .gx-strip { grid-template-columns: repeat(5, 62vw); }
+  .gx-card img, .gx-card--a img, .gx-card--b img, .gx-card--c img, .gx-card--d img, .gx-card--e img { height: auto !important; aspect-ratio: 3 / 4; }
+}
 </style>
 <style>[data-soon]{pointer-events:none;cursor:default;opacity:.45}</style>
 </head>
@@ -701,7 +717,7 @@ html.lenis, html.lenis body { height: auto; }
       { clipPath: "inset(0% 0% 0% 0%)", duration: 1.6, ease: CINE, stagger: { each: 0.09, from: "center" }, clearProps: "clipPath" }, 0.2)
     .fromTo(cards.map(c => c.querySelector("img")), { scale: 1.35 },
       { scale: 1.12, duration: 2.2, stagger: { each: 0.09, from: "center" } }, 0.2)
-    .from($$(".gx-card figcaption"), { autoAlpha: 0, x: -16, duration: 1, stagger: 0.07 }, 1.1);
+    .from($$(".gx-card figcaption"), { autoAlpha: 0, x: -24, duration: 1.1, stagger: 0.08 }, 1.2);
 
   /* Parallaxe dans les cadres : l'image glisse, le cadre ne bouge pas */
   if (desk) {
