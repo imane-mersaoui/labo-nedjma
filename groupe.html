@@ -9,7 +9,279 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="assets/css/gx-motion.css?v=4" />
+  <style>
+/* =========================================================
+   Labo Nedjma — Le Groupe (gx) · v5
+   Palette du site : bleu nuit, or, crème. Images à angles
+   droits (léger arrondi de 6px).
+   ========================================================= */
+.gx {
+  --gx-paper: #f5f2eb;
+  --gx-white: #fffdf9;
+  --gx-ink: var(--navy-900, #00084a);
+  --gx-blue: var(--navy-800, #011689);
+  --gx-night: var(--navy-950, #050a3a);
+  --gx-export: var(--export, #2b2b75);
+  --gx-gold: var(--gold-600, #c9a84c);
+  --gx-gold-txt: #8a6d22;          /* or lisible sur le crème */
+  --gx-gold-lt: var(--gold-500, #d6b86a);
+  --gx-muted: #5d6079;
+  --gx-line: rgba(0, 8, 74, .12);
+  --gx-arch: 6px;
+  --gx-r: 6px;
+  --gx-head: calc(var(--header-h, 84px) + 24px);
+
+  background: var(--gx-paper);
+  color: var(--ink-2, #2c2f48);
+  overflow-x: clip;               /* clip (et pas hidden) : garde position:sticky actif */
+}
+.gx *, .gx *::before, .gx *::after { box-sizing: border-box; }
+.gx img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gx figure { margin: 0; }
+.gx-wrap { width: min(100% - 48px, 1320px); margin-inline: auto; }
+
+/* ---------- Typo commune ---------- */
+.gx-h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.4rem, 4.6vw, 4.4rem); line-height: .98; letter-spacing: -.02em; color: var(--gx-ink); margin: 0; }
+.gx-h2--light { color: #fff; }
+.ln { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.ln > span { display: inline-block; }
+
+.gx-link { position: relative; display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: .92rem; color: var(--gx-ink); padding: 6px 0; }
+.gx-link::before { content: ""; width: 28px; height: 1px; background: var(--gx-gold); transition: width .4s cubic-bezier(.2, .7, .2, 1); }
+.gx-link:hover::before { width: 48px; }
+
+.gx-btn { display: inline-flex; align-items: center; justify-content: center; padding: 16px 30px; border-radius: 999px; font-weight: 600; font-size: .9rem; border: 1px solid transparent; transition: background .3s, color .3s, border-color .3s; }
+.gx-btn--gold { background: var(--gx-gold); color: var(--gx-ink); }
+.gx-btn--gold:hover { background: #fff; }
+.gx-btn--ghost { border-color: rgba(255, 255, 255, .35); color: #fff; }
+.gx-btn--ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .08); }
+
+.gx a:focus-visible, .gx-panel:focus-visible { outline: 2px solid var(--gx-gold); outline-offset: 4px; }
+
+/* =========================================================
+   1 · OUVERTURE
+   ========================================================= */
+.gx-top { padding: 48px 0 0; }
+.gx-top-crumb { margin-bottom: 40px; }
+.gx-top-grid { display: grid; grid-template-columns: 1fr minmax(260px, 340px); gap: 48px; align-items: end; }
+.gx-top-title { font-family: var(--serif); font-weight: 500; font-size: clamp(3rem, 7.2vw, 7rem); line-height: .94; letter-spacing: -.025em; color: var(--gx-ink); margin: 0; }
+.gx-top-side { padding-bottom: 14px; }
+.gx-top-side p { font-size: 1.02rem; line-height: 1.6; color: var(--gx-muted); margin: 0 0 22px; max-width: 34ch; }
+
+.gx-strip { display: grid; grid-template-columns: 1fr 1.1fr 1.35fr 1.1fr 1fr; gap: clamp(10px, 1.4vw, 20px); align-items: end; padding: clamp(56px, 7vw, 96px) 24px 0; max-width: 1560px; margin: 0 auto; }
+.gx-card { position: relative; }
+.gx-card img { border-radius: var(--gx-r); }
+.gx-card--a img { height: clamp(200px, 22vw, 320px); }
+.gx-card--b img { height: clamp(260px, 29vw, 420px); }
+.gx-card--c img { height: clamp(320px, 36vw, 540px); border-radius: var(--gx-arch); }
+.gx-card--d img { height: clamp(240px, 26vw, 380px); }
+.gx-card--e img { height: clamp(180px, 19vw, 280px); }
+.gx-card figcaption { margin-top: 12px; font-size: .8rem; color: var(--gx-muted); }
+
+/* =========================================================
+   2 · MANIFESTE
+   ========================================================= */
+.gx-manif { padding: clamp(110px, 14vw, 190px) 0 clamp(90px, 11vw, 150px); }
+.gx-manif-txt { font-family: var(--serif); font-weight: 500; font-size: clamp(1.9rem, 3.9vw, 3.5rem); line-height: 1.2; letter-spacing: -.01em; color: var(--gx-ink); max-width: 24ch; margin: 0; }
+.gx-manif-txt .w { display: inline; }
+.gx-anim .gx-manif-txt .w { opacity: .16; }
+
+.gx-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 28px); margin-top: clamp(70px, 9vw, 120px); align-items: start; }
+.gx-shot img { aspect-ratio: 3 / 4; height: auto; border-radius: var(--gx-r); }
+.gx-shot--low { margin-top: clamp(60px, 9vw, 140px); }
+.gx-shot--low img { border-radius: var(--gx-arch); }
+.gx-shot figcaption { margin-top: 14px; font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 1.8vw, 1.7rem); color: var(--gx-ink); }
+
+/* =========================================================
+   3 · CHIFFRES : bande bleu nuit, 4 colonnes
+   ========================================================= */
+.gx-nums { background: var(--gx-ink); color: #fff; padding: clamp(80px, 9vw, 120px) 0; }
+.gx-nums-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+.gx-num { padding: 8px clamp(18px, 2.4vw, 36px) 8px; border-left: 1px solid rgba(255, 255, 255, .14); }
+.gx-num:first-child { border-left: 0; padding-left: 0; }
+.gx-num strong { display: block; font-family: var(--serif); font-weight: 500; font-size: clamp(3.4rem, 6.4vw, 6.2rem); line-height: .9; letter-spacing: -.03em; color: #fff; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.gx-num sup { font-size: .42em; color: var(--gx-gold-lt); vertical-align: top; position: relative; top: .25em; margin-left: .04em; }
+.gx-num p { margin: 18px 0 0; font-size: .98rem; line-height: 1.5; color: rgba(255, 255, 255, .68); max-width: 18ch; }
+
+/* =========================================================
+   4 · HISTOIRE (l'élément fort de la page)
+   ========================================================= */
+.gx-hist { background: var(--gx-white); padding: clamp(100px, 12vw, 160px) 0; }
+.gx-hist-grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 7vw, 120px); align-items: start; }
+.gx-hist-side { align-self: stretch; }
+.gx-hist-sticky { position: sticky; top: var(--gx-head); }
+.gx-hist-intro { margin: 24px 0 0; max-width: 36ch; color: var(--gx-muted); line-height: 1.65; }
+.gx-hist-intro strong { color: var(--gx-ink); font-weight: 600; }
+.gx-hist-year { margin-top: clamp(32px, 5vh, 64px); height: 1em; overflow: hidden; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(5rem, 12.5vw, 12rem); line-height: 1; letter-spacing: -.04em; color: var(--gx-gold); }
+.gx-hist-year span { display: block; white-space: nowrap; transition: font-size .4s; }
+.gx-hist-year span.is-word { font-size: .5em; line-height: 2; letter-spacing: -.02em; }
+.gx-hist-count { margin: 14px 0 0; font-size: .85rem; color: var(--gx-muted); font-variant-numeric: tabular-nums; }
+.gx-hist-count b { color: var(--gx-ink); font-weight: 600; }
+.gx-hist-count i { font-style: normal; }
+
+.gx-steps-col { position: relative; padding-left: 56px; }
+.gx-steps-line { position: absolute; left: 7px; top: 12px; bottom: 12px; width: 1px; background: var(--gx-line); }
+.gx-steps-line i { position: absolute; inset: 0; background: var(--gx-gold); transform-origin: top; transform: scaleY(0); }
+.gx-steps { list-style: none; margin: 0; padding: 0; }
+.gx-step { position: relative; padding-bottom: clamp(72px, 9vw, 120px); transition: opacity .6s; }
+.gx-step:last-child { padding-bottom: 0; }
+.gx-dot { position: absolute; left: -56px; top: 6px; width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid var(--gx-gold); background: var(--gx-white); transition: background .4s, transform .4s; }
+.gx-step.is-on .gx-dot { background: var(--gx-gold); transform: scale(1.15); }
+.gx-when { margin: 0 0 10px; font-size: .85rem; font-weight: 600; color: var(--gx-gold-txt); }
+.gx-step h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.7rem, 2.6vw, 2.4rem); line-height: 1.05; color: var(--gx-ink); margin: 0 0 12px; max-width: 20ch; }
+.gx-step > p:not(.gx-when) { margin: 0; max-width: 46ch; color: var(--gx-muted); line-height: 1.65; }
+.gx-step figure { margin-top: 28px; max-width: 560px; overflow: hidden; border-radius: var(--gx-r); }
+.gx-step figure img { aspect-ratio: 4 / 3; height: auto; }
+.gx-step figure.is-poster { max-width: 400px; }
+.gx-step figure.is-poster img { aspect-ratio: 4 / 5; }
+.gx-step--next h3 { font-style: italic; }
+.gx-anim .gx-step { opacity: .38; }
+.gx-anim .gx-step.is-on, .gx-anim .gx-step.is-past { opacity: 1; }
+
+/* =========================================================
+   5 · SAVOIR-FAIRE
+   ========================================================= */
+.gx-lab { background: var(--gx-night); color: rgba(255, 255, 255, .72); padding: clamp(100px, 12vw, 160px) 0; }
+.gx-lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 8vw, 130px); align-items: start; }
+.gx-lab-media { position: sticky; top: var(--gx-head); display: flex; gap: 22px; align-items: center; }
+.gx-lab-photo { position: relative; flex: 1; aspect-ratio: 4 / 5; max-height: calc(100vh - var(--gx-head) - 40px); border-radius: var(--gx-arch); overflow: hidden; background: #0d1450; }
+.gx-lab-photo img { position: absolute; inset: 0; opacity: 0; transform: scale(1.06); transition: opacity .9s ease, transform 1.4s cubic-bezier(.2, .7, .2, 1); }
+.gx-lab-photo img.is-on { opacity: 1; transform: none; }
+.gx-lab-dots { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.gx-lab-dots li { width: 2px; height: 28px; background: rgba(255, 255, 255, .2); transition: background .4s, height .4s; }
+.gx-lab-dots li.is-on { background: var(--gx-gold); height: 48px; }
+.gx-lab-copy .gx-h2 { margin-bottom: 20px; }
+.gx-lab-item { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; transition: opacity .6s; }
+.gx-lab-item:last-child { min-height: 50vh; }
+.gx-anim .gx-lab-item { opacity: .3; }
+.gx-anim .gx-lab-item.is-on { opacity: 1; }
+.gx-lab-k { margin: 0 0 12px; font-size: .85rem; font-weight: 600; color: var(--gx-gold-lt); }
+.gx-lab-item h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.9rem, 3vw, 2.8rem); line-height: 1.05; color: #fff; margin: 0 0 14px; }
+.gx-lab-item p:last-child { margin: 0; max-width: 40ch; line-height: 1.7; }
+
+/* =========================================================
+   6 · MARQUES
+   ========================================================= */
+.gx-brands { padding: clamp(100px, 12vw, 160px) 0; }
+.gx-brands-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 44px; }
+.gx-panels { display: flex; gap: 12px; height: clamp(460px, 72vh, 660px); }
+.gx-panel { position: relative; flex: 1; min-width: 0; overflow: hidden; border-radius: var(--gx-r); background: var(--b); color: #fff; isolation: isolate; transition: flex 1s cubic-bezier(.65, 0, .25, 1); }
+.gx-panel.is-open { flex: 4.2; }
+.gx-panel img { position: absolute; inset: 0; z-index: -2; transform: scale(1.08); transition: transform 1.4s cubic-bezier(.2, .7, .2, 1); }
+.gx-panel.is-open img { transform: none; }
+.gx-panel::before, .gx-panel::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.gx-panel::before { background: var(--b); opacity: .8; transition: opacity .8s; }
+.gx-panel::after { background: linear-gradient(to top, var(--b) 0%, transparent 62%); }
+.gx-panel.is-open::before { opacity: 0; }
+.gx-panel-v { position: absolute; left: 22px; bottom: 24px; writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--serif); font-size: clamp(1.5rem, 2.2vw, 2.1rem); white-space: nowrap; transition: opacity .4s; }
+.gx-panel.is-open .gx-panel-v { opacity: 0; }
+.gx-panel-in { position: absolute; left: clamp(24px, 3vw, 44px); right: 24px; bottom: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 12px; max-width: 460px; opacity: 0; transform: translateY(14px); transition: opacity .5s, transform .7s cubic-bezier(.2, .7, .2, 1); pointer-events: none; }
+.gx-panel.is-open .gx-panel-in { opacity: 1; transform: none; transition-delay: .35s; }
+.gx-panel-in b { font-family: var(--serif); font-weight: 500; font-size: clamp(2.2rem, 3.6vw, 3.4rem); line-height: 1; }
+.gx-panel-in > span { color: rgba(255, 255, 255, .86); line-height: 1.55; }
+.gx-panel-in i { font-style: normal; font-weight: 600; font-size: .9rem; display: inline-flex; gap: 10px; align-items: center; }
+.gx-panel-in i::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+
+/* =========================================================
+   7 · EXPORT
+   ========================================================= */
+.gx-export { background: var(--gx-export); color: rgba(255, 255, 255, .75); padding: 0 0 clamp(100px, 12vw, 150px); }
+.gx-export-photo { height: clamp(340px, 74vh, 720px); overflow: hidden; }
+.gx-export-head { display: grid; grid-template-columns: 1fr minmax(240px, 340px); gap: 40px; align-items: end; padding: clamp(70px, 9vw, 120px) 0 clamp(50px, 6vw, 80px); }
+.gx-export-head p { margin: 0 0 8px; line-height: 1.6; }
+.gx-export-grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 90px); align-items: center; }
+.gx-zones { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 28px; }
+.gx-zone { border-top: 1px solid rgba(255, 255, 255, .18); padding-top: 16px; }
+.gx-zone-name { margin: 0 0 10px; font-size: .85rem; font-weight: 600; color: var(--gx-gold-lt); }
+.gx-zone ul { list-style: none; margin: 0; padding: 0; }
+.gx-zone li { font-family: var(--serif); font-size: clamp(1.3rem, 1.8vw, 1.65rem); line-height: 1.3; color: #fff; }
+.gx-map img { height: auto; object-fit: contain; }
+
+/* =========================================================
+   8 · ENGAGEMENTS + CONTACT
+   ========================================================= */
+.gx-end { padding: clamp(100px, 12vw, 150px) 0 clamp(80px, 9vw, 120px); }
+.gx-values { list-style: none; margin: 0 0 clamp(80px, 10vw, 130px); padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); }
+.gx-values figure { aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--gx-r); margin-bottom: 22px; }
+.gx-values li:nth-child(2) figure { border-radius: var(--gx-arch); }
+.gx-values h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.6rem, 2.2vw, 2rem); color: var(--gx-ink); margin: 0 0 8px; }
+.gx-values p { margin: 0; color: var(--gx-muted); max-width: 34ch; }
+
+.gx-cta { background: var(--gx-ink); border-radius: var(--gx-r); padding: clamp(48px, 7vw, 100px) clamp(28px, 6vw, 90px); display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; }
+.gx-fill { position: relative; margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(2.3rem, 5vw, 4.8rem); line-height: 1; letter-spacing: -.02em; max-width: 15ch; color: #fff; }
+.gx-fill-top { display: none; }
+.gx-anim .gx-fill > span:first-child { color: rgba(255, 255, 255, .2); }
+.gx-anim .gx-fill-top { display: block; position: absolute; inset: 0; color: #fff; clip-path: inset(0 100% 0 0); }
+.gx-cta-actions { display: flex; flex-direction: column; gap: 12px; }
+
+/* =========================================================
+   PERFORMANCE DU SCROLL
+   ========================================================= */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+.gx-anim .gx-card, .gx-anim .gx-shot, .gx-anim .gx-steps-line i, .gx-anim .gx-export-photo img, .gx-anim .gx-fill-top { will-change: transform; }
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 900px) {
+  .gx-top-grid, .gx-export-head, .gx-export-grid { grid-template-columns: 1fr; gap: 28px; }
+  .gx-strip { grid-template-columns: repeat(5, 62vw); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; padding: 48px 24px 8px; scrollbar-width: none; align-items: end; }
+  .gx-strip::-webkit-scrollbar { display: none; }
+  .gx-card { scroll-snap-align: start; }
+  .gx-card img { height: auto !important; aspect-ratio: 3 / 4; }
+
+  .gx-trio { grid-template-columns: 1fr 1fr; }
+  .gx-trio .gx-shot:last-child { display: none; }
+
+  .gx-nums-grid { grid-template-columns: 1fr 1fr; row-gap: 48px; }
+  .gx-num:nth-child(3) { border-left: 0; padding-left: 0; }
+
+  .gx-hist-grid { grid-template-columns: 1fr; }
+  .gx-hist-sticky { position: static; }
+  .gx-hist-year, .gx-hist-count { display: none; }
+  .gx-steps-col { padding-left: 40px; }
+  .gx-dot { left: -40px; }
+
+  .gx-lab-grid { grid-template-columns: 1fr; gap: 0; }
+  .gx-lab-media { top: calc(var(--header-h, 70px) + 8px); z-index: 2; padding-bottom: 20px; background: var(--gx-night); }
+  .gx-lab-photo { aspect-ratio: 16 / 11; max-height: 38vh; }
+  .gx-lab-dots { display: none; }
+  .gx-lab-copy .gx-h2 { margin-top: 30px; }
+  .gx-lab-item { min-height: 46vh; }
+
+  .gx-panels { flex-direction: column; height: auto; }
+  .gx-panel, .gx-panel.is-open { flex: none; height: 62vw; min-height: 300px; }
+  .gx-panel::before { opacity: 0 !important; }
+  .gx-panel-v { display: none; }
+  .gx-panel-in { opacity: 1; transform: none; }
+
+  .gx-values { grid-template-columns: 1fr; }
+  .gx-cta { grid-template-columns: 1fr; }
+  .gx-cta-actions { flex-direction: row; flex-wrap: wrap; }
+}
+@media (max-width: 560px) {
+  .gx-wrap { width: min(100% - 36px, 1320px); }
+  .gx-zones { grid-template-columns: 1fr; gap: 26px; }
+  .gx-num strong { font-size: 3.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gx-anim .gx-manif-txt .w, .gx-anim .gx-step, .gx-anim .gx-lab-item { opacity: 1; }
+  .gx-anim .gx-fill > span:first-child { color: #fff; }
+  .gx-anim .gx-fill-top { display: none; }
+  .gx-panel, .gx-panel img, .gx-lab-photo img { transition: none; }
+}
+
+
+/* v5 animations : les lignes gardent la place des accents et des jambages ; les cadres coupent l'image qui glisse */
+.gx .ln { padding: .14em 0 .14em; margin: -.14em 0 -.14em; }
+.gx-mask { display: block; overflow: hidden; border-radius: var(--gx-r); }
+.gx-shot--low .gx-mask, .gx-card--c .gx-mask { border-radius: var(--gx-arch); }
+.gx-mask img { border-radius: 0 !important; }
+.gx-map { overflow: hidden; }
+</style>
 <style>[data-soon]{pointer-events:none;cursor:default;opacity:.45}</style>
 </head>
 <body class="gx-page">
@@ -127,94 +399,98 @@
 
 <main class="gx" id="gx">
 
-  <!-- ================= 1 · OUVERTURE : texte à gauche, photos qui se remplacent à droite ================= -->
+  <!-- ================= 1 · OUVERTURE ================= -->
   <section class="gx-top">
     <div class="gx-wrap">
       <nav class="breadcrumb gx-top-crumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>/</span><span>Le Groupe</span></nav>
       <div class="gx-top-grid">
-        <div>
-          <p class="gx-top-kicker">Laboratoires cosmétiques algériens, depuis 1968</p>
-          <h1 class="gx-top-title" data-lines><span class="ln"><span>Un laboratoire</span></span><span class="ln"><span>algérien <em>du soin</em></span></span></h1>
-        </div>
+        <h1 class="gx-top-title" data-lines><span class="ln"><span>Un laboratoire</span></span><span class="ln"><span>algérien du soin,</span></span><span class="ln"><span>depuis 1968</span></span></h1>
         <div class="gx-top-side">
-          <p>Nous concevons, fabriquons et conditionnons en Algérie des soins pour toute la famille : cheveux, visage, corps, parfums.</p>
-          <a href="#histoire" class="gx-link">Découvrir notre histoire</a>
+          <p>Nous formulons, fabriquons et conditionnons en Algérie des soins pour toute la famille : cheveux, visage, corps et parfums.</p>
+          <a href="#histoire" class="gx-link">Lire notre histoire</a>
         </div>
       </div>
     </div>
     <div class="gx-strip" aria-hidden="true">
-      <figure class="gx-card gx-card--a"><img src="assets/img/groupe/formulation.webp" alt=""><figcaption>Formulation</figcaption></figure>
-      <figure class="gx-card gx-card--b"><img src="assets/img/groupe/flacon.webp" alt=""><figcaption>Sérums</figcaption></figure>
-      <figure class="gx-card gx-card--c"><img src="assets/img/groupe/texture.webp" alt=""><figcaption>Textures</figcaption></figure>
-      <figure class="gx-card gx-card--d"><img src="assets/img/groupe/serum.webp" alt=""><figcaption>Soins visage</figcaption></figure>
-      <figure class="gx-card gx-card--e"><img src="assets/img/groupe/pot.webp" alt=""><figcaption>Crèmes</figcaption></figure>
+      <figure class="gx-card gx-card--a" data-speed="-6"><img src="assets/img/groupe/formulation.webp" alt=""><figcaption>Formulation</figcaption></figure>
+      <figure class="gx-card gx-card--b" data-speed="4"><img src="assets/img/groupe/flacon.webp" alt=""><figcaption>Sérums</figcaption></figure>
+      <figure class="gx-card gx-card--c" data-speed="-10"><img src="assets/img/groupe/texture.webp" alt=""><figcaption>Textures</figcaption></figure>
+      <figure class="gx-card gx-card--d" data-speed="6"><img src="assets/img/groupe/serum.webp" alt=""><figcaption>Soins visage</figcaption></figure>
+      <figure class="gx-card gx-card--e" data-speed="-4"><img src="assets/img/groupe/pot.webp" alt=""><figcaption>Crèmes</figcaption></figure>
     </div>
   </section>
 
-  <!-- ================= 2 · MANIFESTE : la phrase s'allume au fil du scroll ================= -->
+  <!-- ================= 2 · MANIFESTE ================= -->
   <section class="gx-manif">
     <div class="gx-wrap">
-      <p class="gx-manif-txt" data-karaoke>Des soins capillaires, de l'hygiène corporelle, des savons, des parfums et eaux de Cologne, des produits pour bébé : tout est formulé, fabriqué et conditionné dans nos sites, en Algérie.</p>
+      <p class="gx-manif-txt" data-karaoke>Soins capillaires, hygiène corporelle, savons, parfums et eaux de Cologne, produits pour bébé : tout est formulé, fabriqué et conditionné dans nos sites, en Algérie.</p>
       <div class="gx-trio">
-        <figure class="gx-shot"><img src="assets/img/groupe/formulation.webp" alt="Une technicienne prépare une formule dans le laboratoire" loading="lazy"><figcaption>Formulé</figcaption></figure>
-        <figure class="gx-shot gx-shot--low"><img src="assets/img/groupe/remplissage.webp" alt="Une machine remplit des flacons" loading="lazy"><figcaption>Fabriqué</figcaption></figure>
-        <figure class="gx-shot"><img src="assets/img/groupe/tubes.webp" alt="Des tubes de crème sur une ligne de conditionnement" loading="lazy"><figcaption>Conditionné</figcaption></figure>
+        <figure class="gx-shot" data-speed="-5"><img src="assets/img/groupe/formulation.webp" alt="Une technicienne prépare une formule dans le laboratoire" loading="lazy"><figcaption>Formulé</figcaption></figure>
+        <figure class="gx-shot gx-shot--low" data-speed="5"><img src="assets/img/groupe/remplissage.webp" alt="Une machine remplit des flacons" loading="lazy"><figcaption>Fabriqué</figcaption></figure>
+        <figure class="gx-shot" data-speed="-3"><img src="assets/img/groupe/tubes.webp" alt="Des tubes de crème sur une ligne de conditionnement" loading="lazy"><figcaption>Conditionné</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <!-- ================= 3 · CHIFFRES : une ligne par chiffre ================= -->
+  <!-- ================= 3 · CHIFFRES ================= -->
   <section class="gx-nums" aria-label="Labo Nedjma en chiffres">
-    <div class="gx-wrap">
-      <div class="gx-num"><strong><span data-gx-count="500">500</span>+</strong><p>collaborateurs</p><img src="assets/img/groupe/usine.webp" alt="" loading="lazy"></div>
-      <div class="gx-num"><strong><span data-gx-count="600">600</span>+</strong><p>produits sur le marché</p><img src="assets/img/hero-3.jpg" alt="" loading="lazy"></div>
-      <div class="gx-num"><strong><span data-gx-count="3">3</span></strong><p>sites de production</p><img src="assets/img/groupe/remplissage.webp" alt="" loading="lazy"></div>
-      <div class="gx-num"><strong><span data-gx-count="8">8</span></strong><p>pays d'export</p><img src="assets/img/groupe/export.webp" alt="" loading="lazy"></div>
+    <div class="gx-wrap gx-nums-grid">
+      <div class="gx-num"><strong><span data-gx-count="500">500</span><sup>+</sup></strong><p>collaboratrices et collaborateurs</p></div>
+      <div class="gx-num"><strong><span data-gx-count="600">600</span><sup>+</sup></strong><p>produits sur le marché</p></div>
+      <div class="gx-num"><strong><span data-gx-count="3">3</span></strong><p>sites de production</p></div>
+      <div class="gx-num"><strong><span data-gx-count="8">8</span></strong><p>pays d'export</p></div>
     </div>
   </section>
 
-  <!-- ================= 4 · HISTOIRE : frise verticale, trait doré qui se dessine ================= -->
+  <!-- ================= 4 · HISTOIRE : l'année reste à gauche et change au scroll ================= -->
   <section class="gx-hist" id="histoire">
     <div class="gx-wrap gx-hist-grid">
       <div class="gx-hist-side">
-        <h2 class="gx-h2" data-lines><span class="ln"><span>Notre</span></span><span class="ln"><span>histoire</span></span></h2>
-        <p class="gx-hist-year" aria-hidden="true">1968</p>
-        <p class="gx-hist-intro">Labo Nedjma a été fondé par <strong>M. Abdelhamid Guemari</strong>, qui compte plus de 40 ans d'expérience dans l'industrie cosmétique.</p>
+        <div class="gx-hist-sticky">
+          <h2 class="gx-h2" data-lines><span class="ln"><span>Notre histoire</span></span></h2>
+          <p class="gx-hist-intro">Labo Nedjma a été fondé par <strong>M. Abdelhamid Guemari</strong>, qui compte plus de 40 ans d'expérience dans l'industrie cosmétique.</p>
+          <div class="gx-hist-year" aria-hidden="true"><span>1968</span></div>
+          <p class="gx-hist-count" aria-hidden="true"><b>01</b> / <i>09</i></p>
+        </div>
       </div>
+      <div class="gx-steps-col">
+      <span class="gx-steps-line" aria-hidden="true"><i></i></span>
       <ol class="gx-steps">
-        <li class="gx-step" data-year="1968"><span class="gx-dot"></span><p class="gx-when">1968</p><h3>Les débuts</h3><p>Le début de l'aventure familiale dans la cosmétique.</p></li>
-        <li class="gx-step" data-year="Fondation"><span class="gx-dot"></span><p class="gx-when">Fondation</p><h3>Naissance de Labo Nedjma</h3><p>M. Abdelhamid Guemari réunit des experts de chaque segment du marché.</p><img src="assets/img/slide-laboratoire.jpg" alt="Une chercheuse dans le laboratoire" loading="lazy"></li>
-        <li class="gx-step" data-year="Industrie"><span class="gx-dot"></span><p class="gx-when">Industrie</p><h3>Une production intégrée</h3><p>Trois sites de production, des machines de production cosmétique et de transformation plastique.</p><img src="assets/img/groupe/usine.webp" alt="Un atelier de production moderne" loading="lazy"></li>
-        <li class="gx-step" data-year="2023"><span class="gx-dot"></span><p class="gx-when">Décembre 2023</p><h3>Ocean Deep</h3><p>Lancement de la gamme capillaire Ocean Deep de Flux Care, sans parabène ni silicone.</p><img src="assets/img/histoire/2023-ocean-deep.jpg" alt="Affiche Ocean Deep" loading="lazy"></li>
-        <li class="gx-step" data-year="2024"><span class="gx-dot"></span><p class="gx-when">Mars 2024</p><h3>Élu Produit de l'Année</h3><p>Color Fix est élu Produit de l'Année Algérie 2024.</p><img src="assets/img/histoire/2024-color-fix.jpg" alt="Affiche Color Fix, Produit de l'Année" loading="lazy"></li>
-        <li class="gx-step" data-year="2024"><span class="gx-dot"></span><p class="gx-when">Juillet à décembre 2024</p><h3>Perfect Long, Grenade &amp; Verveine, Bond Restore</h3><p>Une routine pour les cheveux longs, un nouveau parfum pour le déodorant Stay Fresh et une formule sans sulfates pour réparer les cheveux.</p><img src="assets/img/histoire/2024-perfect-long.jpg" alt="Affiche Perfect Long" loading="lazy"></li>
-        <li class="gx-step" data-year="2025"><span class="gx-dot"></span><p class="gx-when">2025</p><h3>Trois marques, trois univers</h3><p>Nouveaux soins visage et corps Flux Care, Flux Care Men Edition pour les hommes, et un univers capillaire renouvelé chez Flux de Passion.</p><img src="assets/img/histoire/men-confiance.jpg" alt="Affiche Flux Care Men" loading="lazy"></li>
-        <li class="gx-step" data-year="2026"><span class="gx-dot"></span><p class="gx-when">Juin 2026</p><h3>Shine &amp; Care</h3><p>Lancement des masques Peel Off : anti-âge, charbon et hyaluronique.</p><img src="assets/img/histoire/2026-peel-off.jpg" alt="Affiche des masques Peel Off" loading="lazy"></li>
+        <li class="gx-step" data-year="1968"><span class="gx-dot"></span><p class="gx-when">1968</p><h3>Les débuts</h3><p>L'aventure familiale dans la cosmétique commence.</p></li>
+        <li class="gx-step" data-year="Fondation"><span class="gx-dot"></span><p class="gx-when">Fondation</p><h3>Naissance de Labo Nedjma</h3><p>M. Abdelhamid Guemari réunit des experts de chaque segment du marché.</p><figure><img src="assets/img/slide-laboratoire.jpg" alt="Une chercheuse dans le laboratoire" loading="lazy"></figure></li>
+        <li class="gx-step" data-year="Industrie"><span class="gx-dot"></span><p class="gx-when">Industrie</p><h3>Une production intégrée</h3><p>Trois sites de production, avec des machines de production cosmétique et de transformation plastique.</p><figure><img src="assets/img/groupe/usine.webp" alt="Un atelier de production moderne" loading="lazy"></figure></li>
+        <li class="gx-step" data-year="2023"><span class="gx-dot"></span><p class="gx-when">Décembre 2023</p><h3>Ocean Deep</h3><p>Flux Care lance la gamme capillaire Ocean Deep, sans parabène ni silicone.</p><figure class="is-poster"><img src="assets/img/histoire/2023-ocean-deep.jpg" alt="Affiche Ocean Deep" loading="lazy"></figure></li>
+        <li class="gx-step" data-year="2024"><span class="gx-dot"></span><p class="gx-when">Mars 2024</p><h3>Élu Produit de l'Année</h3><p>Color Fix est élu Produit de l'Année Algérie 2024.</p><figure class="is-poster"><img src="assets/img/histoire/2024-color-fix.jpg" alt="Affiche Color Fix, Produit de l'Année" loading="lazy"></figure></li>
+        <li class="gx-step" data-year="2024"><span class="gx-dot"></span><p class="gx-when">Juillet à décembre 2024</p><h3>Perfect Long, Grenade &amp; Verveine, Bond Restore</h3><p>Une routine pour les cheveux longs, un nouveau parfum pour le déodorant Stay Fresh et une formule sans sulfates qui répare les cheveux.</p><figure class="is-poster"><img src="assets/img/histoire/2024-perfect-long.jpg" alt="Affiche Perfect Long" loading="lazy"></figure></li>
+        <li class="gx-step" data-year="2025"><span class="gx-dot"></span><p class="gx-when">2025</p><h3>Trois marques, trois univers</h3><p>De nouveaux soins visage et corps chez Flux Care, la gamme Flux Care Men Edition pour les hommes, et un univers capillaire renouvelé chez Flux de Passion.</p><figure class="is-poster"><img src="assets/img/histoire/men-confiance.jpg" alt="Affiche Flux Care Men" loading="lazy"></figure></li>
+        <li class="gx-step" data-year="2026"><span class="gx-dot"></span><p class="gx-when">Juin 2026</p><h3>Shine &amp; Care</h3><p>Lancement des masques Peel Off : anti-âge, charbon et hyaluronique.</p><figure class="is-poster"><img src="assets/img/histoire/2026-peel-off.jpg" alt="Affiche des masques Peel Off" loading="lazy"></figure></li>
         <li class="gx-step gx-step--next" data-year="Demain"><span class="gx-dot"></span><p class="gx-when">Demain</p><h3>Le site de Larbâa</h3><p>8 800 m² au sol et 17 000 m² sur plusieurs niveaux, pour réunir nos unités autour de machines modernes.</p></li>
       </ol>
+      </div>
     </div>
   </section>
 
-  <!-- ================= 5 · SAVOIR-FAIRE : photo fixe, trois points qui défilent ================= -->
+  <!-- ================= 5 · SAVOIR-FAIRE : la photo reste, le texte défile ================= -->
   <section class="gx-lab" id="savoirfaire">
     <div class="gx-wrap gx-lab-grid">
       <div class="gx-lab-media">
         <figure class="gx-lab-photo">
-          <img src="assets/img/groupe/controle.webp" alt="Contrôle en laboratoire, tubes et pipette" loading="lazy">
+          <img class="is-on" src="assets/img/groupe/controle.webp" alt="Contrôle en laboratoire, tubes et pipette" loading="lazy">
           <img src="assets/img/groupe/pipette.webp" alt="Une pipette verse un liquide dans un flacon" loading="lazy">
           <img src="assets/img/groupe/tubes.webp" alt="Des tubes sur une ligne de conditionnement" loading="lazy">
         </figure>
+        <ol class="gx-lab-dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li></ol>
       </div>
       <div class="gx-lab-copy">
         <h2 class="gx-h2 gx-h2--light" data-lines><span class="ln"><span>De la formule</span></span><span class="ln"><span>au produit fini</span></span></h2>
-        <div class="gx-lab-item"><p class="gx-lab-k">Formulation</p><h3>Contrôles en laboratoire</h3><p>Paramètres physico-chimiques, propriétés organoleptiques et qualité microbiologique de chaque produit.</p></div>
+        <div class="gx-lab-item is-on"><p class="gx-lab-k">Formulation</p><h3>Contrôles en laboratoire</h3><p>Paramètres physico-chimiques, propriétés organoleptiques et qualité microbiologique : chaque produit est analysé.</p></div>
         <div class="gx-lab-item"><p class="gx-lab-k">Sécurité</p><h3>Tests de tolérance</h3><p>Analyses de toxicité cutanée, transcutanée et oculaire avant toute mise sur le marché.</p></div>
         <div class="gx-lab-item"><p class="gx-lab-k">Production</p><h3>Trois sites en Algérie</h3><p>Des machines de production cosmétique et de transformation plastique, et bientôt un nouveau site à Larbâa.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- ================= 6 · MARQUES : grandes lignes, l'image suit la souris ================= -->
+  <!-- ================= 6 · MARQUES : le panneau s'ouvre au survol ================= -->
   <section class="gx-brands">
     <div class="gx-wrap">
       <div class="gx-brands-head">
@@ -225,37 +501,39 @@
         <a class="gx-panel is-open" href="produits.html?marque=flux-care" style="--b:#49134A">
           <img src="assets/img/fc/fc-hero-femmes.webp" alt="" loading="lazy">
           <span class="gx-panel-v">Flux Care</span>
-          <span class="gx-panel-in"><b>Flux Care</b><span>Un soin précis pour chaque besoin : Skin Care, Hair Care, Hygiène.</span><i>Découvrir la marque</i></span>
+          <span class="gx-panel-in"><b>Flux Care</b><span>Un soin précis pour chaque besoin : visage, cheveux et hygiène.</span><i>Découvrir la marque</i></span>
         </a>
         <a class="gx-panel" href="produits.html?marque=flux-care-men" style="--b:#0B4D3F">
           <img src="assets/img/fcm/fcm-hero-groupe.webp" alt="" loading="lazy" style="object-position:50% 25%">
           <span class="gx-panel-v">Flux Care Men</span>
-          <span class="gx-panel-in"><b>Flux Care Men</b><span>Une routine simple et efficace : gels douche, shampooings, soins visage.</span><i>Découvrir la marque</i></span>
+          <span class="gx-panel-in"><b>Flux Care Men</b><span>Une routine simple pour les hommes : gels douche, shampooings, soins visage.</span><i>Découvrir la marque</i></span>
         </a>
         <a class="gx-panel" href="flux-de-passion.html" style="--b:#C4157F">
           <img src="assets/img/fdp/fdp-hero-rose-shampooing-large.webp" alt="" loading="lazy">
           <span class="gx-panel-v">Flux de Passion</span>
-          <span class="gx-panel-in"><b>Flux de Passion</b><span>Le soin de soi, à la portée de tous : colognes, gels douche, savons, soins.</span><i>Découvrir la marque</i></span>
+          <span class="gx-panel-in"><b>Flux de Passion</b><span>Le soin de soi à la portée de tous : colognes, gels douche, savons, soins.</span><i>Découvrir la marque</i></span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- ================= 7 · EXPORT : les pays par zone ================= -->
+  <!-- ================= 7 · EXPORT ================= -->
   <section class="gx-export">
+    <figure class="gx-export-photo"><img src="assets/img/groupe/export.webp" alt="Un porte-conteneurs en mer" loading="lazy"></figure>
     <div class="gx-wrap">
-      <figure class="gx-export-photo"><img src="assets/img/groupe/export.webp" alt="Un porte-conteneurs en mer" loading="lazy"></figure>
       <div class="gx-export-head">
-        <h2 class="gx-h2 gx-h2--light" data-lines><span class="ln"><span>Présents dans</span></span><span class="ln"><span>8 pays</span></span></h2>
+        <h2 class="gx-h2 gx-h2--light" data-lines><span class="ln"><span>Présents dans</span></span><span class="ln"><span><span data-gx-count="8">8</span> pays</span></span></h2>
         <p>Partout en Algérie, et à l'export sur trois continents.</p>
       </div>
-      <div class="gx-zones">
-        <div class="gx-zone"><p class="gx-zone-name">Maghreb</p><ul><li>Libye</li><li>Mauritanie</li></ul></div>
-        <div class="gx-zone"><p class="gx-zone-name">Afrique subsaharienne</p><ul><li>Côte d'Ivoire</li><li>République du Congo</li><li>Île Maurice</li></ul></div>
-        <div class="gx-zone"><p class="gx-zone-name">Moyen-Orient</p><ul><li>Arabie saoudite</li><li>Jordanie</li></ul></div>
-        <div class="gx-zone"><p class="gx-zone-name">Europe</p><ul><li>France</li></ul></div>
+      <div class="gx-export-grid">
+        <div class="gx-zones">
+          <div class="gx-zone"><p class="gx-zone-name">Maghreb</p><ul><li>Libye</li><li>Mauritanie</li></ul></div>
+          <div class="gx-zone"><p class="gx-zone-name">Afrique subsaharienne</p><ul><li>Côte d'Ivoire</li><li>République du Congo</li><li>Île Maurice</li></ul></div>
+          <div class="gx-zone"><p class="gx-zone-name">Moyen-Orient</p><ul><li>Arabie saoudite</li><li>Jordanie</li></ul></div>
+          <div class="gx-zone"><p class="gx-zone-name">Europe</p><ul><li>France</li></ul></div>
+        </div>
+        <figure class="gx-map"><img src="assets/img/carte-export.jpg" alt="Carte des pays où Labo Nedjma exporte" loading="lazy"></figure>
       </div>
-      <figure class="gx-map"><img src="assets/img/carte-export.jpg" alt="Carte des pays où Labo Nedjma exporte" loading="lazy"></figure>
     </div>
   </section>
 
@@ -263,9 +541,9 @@
   <section class="gx-end">
     <div class="gx-wrap">
       <ul class="gx-values">
-        <li><img src="assets/img/groupe/controle.webp" alt="" loading="lazy"><h3>La qualité, sans compromis</h3><p>Chaque produit est contrôlé en laboratoire avant sa mise sur le marché.</p></li>
-        <li><img src="assets/img/hero-3.jpg" alt="" loading="lazy"><h3>Des prix accessibles</h3><p>Des soins de qualité à des prix adaptés au consommateur algérien.</p></li>
-        <li><img src="assets/img/groupe/usine.webp" alt="" loading="lazy"><h3>Fabriqué en Algérie</h3><p>Formulation, production et conditionnement sur nos sites algériens.</p></li>
+        <li><figure><img src="assets/img/groupe/controle.webp" alt="" loading="lazy"></figure><h3>Qualité contrôlée</h3><p>Chaque produit passe en laboratoire avant sa mise sur le marché.</p></li>
+        <li><figure><img src="assets/img/hero-3.jpg" alt="" loading="lazy"></figure><h3>Prix accessibles</h3><p>Des soins de qualité à des prix pensés pour le consommateur algérien.</p></li>
+        <li><figure><img src="assets/img/groupe/usine.webp" alt="" loading="lazy"></figure><h3>Fabriqué en Algérie</h3><p>Formulation, production et conditionnement se font sur nos sites algériens.</p></li>
       </ul>
       <div class="gx-cta">
         <h2 class="gx-fill"><span>Distributeurs, grossistes, export : parlons&#8209;en.</span><span class="gx-fill-top" aria-hidden="true">Distributeurs, grossistes, export : parlons&#8209;en.</span></h2>
@@ -277,9 +555,6 @@
     </div>
   </section>
 </main>
-
-
-
 
 <!-- ================= FOOTER ================= -->
 <footer class="site-footer">
@@ -331,6 +606,240 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/js/gx-motion.js?v=3"></script>
+<script>
+/* =========================================================
+   Labo Nedjma — Le Groupe · animations de scroll · v5
+   GSAP + ScrollTrigger (+ Lenis sur ordinateur).
+   Par rapport à la v4 :
+   - ouverture plus cinématographique : les photos s'ouvrent depuis leur centre
+     pendant que l'image dézoome, les lignes du titre basculent légèrement ;
+   - parallaxe DANS les cadres (l'image glisse, le cadre reste aligné) ;
+   - chaque étape de l'histoire se dévoile (texte + image) à son arrivée ;
+   - révélations groupées (ScrollTrigger.batch) : moins de déclencheurs, plus fluide ;
+   - boutons magnétiques sur le bloc contact ;
+   - on n'anime que transform, opacity et clip-path. Aucune section épinglée.
+   ========================================================= */
+(() => {
+  const root = document.getElementById("gx");
+  if (!root) return;
+  const $ = (s, r = root) => r.querySelector(s);
+  const $$ = (s, r = root) => [...r.querySelectorAll(s)];
+
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const desk = matchMedia("(min-width: 901px)").matches;
+  const fine = matchMedia("(pointer: fine)").matches;
+  const fmt = n => Math.round(n).toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ");
+
+  /* ---------- Marques : le panneau s'ouvre au survol / au clavier ---------- */
+  const panels = $$(".gx-panel");
+  const openPanel = p => panels.forEach(x => x.classList.toggle("is-open", x === p));
+  panels.forEach(p => {
+    p.addEventListener("mouseenter", () => openPanel(p));
+    p.addEventListener("focus", () => openPanel(p));
+  });
+
+  if (reduce || !window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  root.classList.add("gx-anim");
+  /* Les photos à légende reçoivent un cadre (masque) : l'image peut glisser et dézoomer dedans sans déborder sur la légende */
+  $$(".gx-card > img, .gx-shot > img").forEach(img => {
+    const m = document.createElement("span");
+    m.className = "gx-mask";
+    img.parentNode.insertBefore(m, img);
+    m.appendChild(img);
+  });
+  const EXPO = "expo.out";
+  const CINE = "expo.inOut";
+
+  /* ---------- Défilement doux (ordinateur seulement) ---------- */
+  let lenis = null;
+  document.documentElement.style.scrollBehavior = "auto";
+  if (fine && window.Lenis) {
+    lenis = new Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 0.95 });
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll("[data-drawer], [data-search], .mega").forEach(el => el.setAttribute("data-lenis-prevent", ""));
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+      const id = a.getAttribute("href");
+      const target = id.length > 1 && document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      lenis.scrollTo(target, { offset: -90, duration: 1.6, easing: t => 1 - Math.pow(1 - t, 4) });
+    }));
+  }
+  const SCRUB = lenis ? true : 0.6;
+
+  /* Lignes de titre : elles montent dans leur masque avec une légère bascule */
+  const lineIn = (els, opts = {}) => gsap.fromTo(els,
+    { yPercent: 120, rotate: 3, transformOrigin: "0% 100%" },
+    { yPercent: 0, rotate: 0, duration: 1.3, ease: EXPO, stagger: 0.09, ...opts });
+
+  /* Photo dans un cadre : le cadre s'ouvre, l'image dézoome à l'intérieur */
+  const frameIn = (frames, opts = {}) => {
+    frames = [].concat(frames).filter(Boolean).map(f => f.querySelector(":scope > .gx-mask") || f);
+    if (!frames.length) return;
+    const from = opts.from || "inset(0% 100% 0% 0%)";
+    gsap.fromTo(frames, { clipPath: from }, { clipPath: "inset(0% 0% 0% 0%)", duration: opts.duration || 1.4, ease: CINE,
+      stagger: opts.stagger ?? 0.1, delay: opts.delay || 0, clearProps: "clipPath" });
+    gsap.fromTo(frames.map(f => f.querySelector("img")).filter(Boolean), { scale: 1.3 },
+      { scale: 1, duration: (opts.duration || 1.4) + 0.6, ease: EXPO, stagger: opts.stagger ?? 0.1, delay: opts.delay || 0 });
+  };
+  /* Révélation groupée au scroll (une seule fois) */
+  const onEnter = (sel, fn, start = "top 86%") => {
+    const els = typeof sel === "string" ? $$(sel) : sel;
+    if (els.length) ScrollTrigger.batch(els, { start, once: true, onEnter: fn });
+  };
+
+  /* ---------- 1 · Ouverture : un seul moment orchestré ---------- */
+  const cards = $$(".gx-card");
+  const intro = gsap.timeline({ defaults: { ease: EXPO }, delay: 0.1 });
+  intro.add(lineIn($$(".gx-top-title .ln > span")), 0)
+    .from(".gx-top-side", { autoAlpha: 0, x: 30, duration: 1.2 }, 0.45)
+    .fromTo(cards.map(c => c.querySelector(".gx-mask")), { clipPath: "inset(50% 50% 50% 50%)" },
+      { clipPath: "inset(0% 0% 0% 0%)", duration: 1.6, ease: CINE, stagger: { each: 0.09, from: "center" }, clearProps: "clipPath" }, 0.2)
+    .fromTo(cards.map(c => c.querySelector("img")), { scale: 1.35 },
+      { scale: 1.12, duration: 2.2, stagger: { each: 0.09, from: "center" } }, 0.2)
+    .from($$(".gx-card figcaption"), { autoAlpha: 0, x: -16, duration: 1, stagger: 0.07 }, 1.1);
+
+  /* Parallaxe dans les cadres : l'image glisse, le cadre ne bouge pas */
+  if (desk) {
+    cards.forEach(c => {
+      const s = +(c.dataset.speed || 0);
+      gsap.fromTo(c.querySelector("img"), { yPercent: 0, scale: 1.12 }, { yPercent: s * 0.9, scale: 1.02, ease: "none",
+        scrollTrigger: { trigger: ".gx-top", start: "top top", end: "bottom top", scrub: SCRUB } });
+    });
+    $$(".gx-shot").forEach(sh => {
+      const s = +(sh.dataset.speed || 4);
+      gsap.fromTo(sh.querySelector("img"), { yPercent: -s, scale: 1.14 }, { yPercent: s, scale: 1.14, ease: "none",
+        scrollTrigger: { trigger: sh, start: "top bottom", end: "bottom top", scrub: SCRUB } });
+    });
+  }
+
+  /* Titres de section */
+  $$("[data-lines]").forEach(h => {
+    if (h.classList.contains("gx-top-title")) return;
+    lineIn(h.querySelectorAll(".ln > span"), { scrollTrigger: { trigger: h, start: "top 88%", once: true } });
+  });
+
+  /* ---------- 2 · Manifeste : les mots s'allument, les photos s'ouvrent ---------- */
+  const k = $("[data-karaoke]");
+  if (k) {
+    const txt = k.textContent.trim();
+    k.setAttribute("aria-label", txt);
+    k.innerHTML = txt.split(/\s+/).map(w => `<span class="w" aria-hidden="true">${w}</span>`).join(" ");
+    gsap.to(k.querySelectorAll(".w"), { opacity: 1, ease: "power1.inOut", stagger: 0.12,
+      scrollTrigger: { trigger: k, start: "top 78%", end: "bottom 42%", scrub: SCRUB } });
+  }
+  onEnter(".gx-shot", batch => frameIn(batch, { stagger: 0.14 }));
+
+  /* ---------- 3 · Chiffres : les blocs s'ouvrent, les nombres défilent ---------- */
+  onEnter(".gx-num", batch => {
+    gsap.fromTo(batch, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: CINE, stagger: 0.12, clearProps: "clipPath" });
+    batch.forEach((row, i) => {
+      const el = row.querySelector("[data-gx-count]");
+      if (!el) return;
+      const end = +el.dataset.gxCount, o = { v: 0 };
+      gsap.to(o, { v: end, duration: end > 50 ? 2 : 1.2, ease: "power4.out", delay: 0.25 + i * 0.12,
+        onUpdate: () => { el.textContent = fmt(o.v); } });
+      gsap.from(row.querySelectorAll("sup, p"), { autoAlpha: 0, x: -12, duration: 0.9, ease: EXPO, delay: 0.6 + i * 0.12 });
+    });
+  }, "top 85%");
+  $$(".gx-nums [data-gx-count]").forEach(el => (el.textContent = "0"));
+
+  /* ---------- 4 · Histoire : l'année change, le trait descend, chaque étape se dévoile ---------- */
+  const steps = $$(".gx-step");
+  const yearBox = $(".gx-hist-year span");
+  const cur = $(".gx-hist-count b"), tot = $(".gx-hist-count i");
+  const pad = n => String(n).padStart(2, "0");
+  if (tot) tot.textContent = pad(steps.length);
+  let active = -1, yearTl;
+  const setYear = txt => {
+    if (!yearBox || yearBox.textContent === txt) return;
+    yearTl && yearTl.kill();
+    yearTl = gsap.timeline()
+      .to(yearBox, { yPercent: -110, rotate: -2, duration: 0.3, ease: "power2.in" })
+      .add(() => { yearBox.textContent = txt; yearBox.classList.toggle("is-word", isNaN(+txt)); })
+      .fromTo(yearBox, { yPercent: 110, rotate: 2 }, { yPercent: 0, rotate: 0, duration: 0.8, ease: EXPO });
+  };
+  const setStep = i => {
+    if (i === active) return;
+    active = i;
+    steps.forEach((s, j) => { s.classList.toggle("is-on", j === i); s.classList.toggle("is-past", j < i); });
+    setYear(steps[i].dataset.year);
+    if (cur) gsap.fromTo(cur, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: EXPO, onStart: () => (cur.textContent = pad(i + 1)) });
+  };
+  if (steps.length) setStep(0);
+  steps.forEach((s, i) => ScrollTrigger.create({ trigger: s, start: "top 62%", end: "bottom 62%",
+    onToggle: self => { if (self.isActive) setStep(i); } }));
+  onEnter(steps, batch => batch.forEach((s, i) => {
+    gsap.from(s.querySelectorAll(".gx-when, h3, p:not(.gx-when)"), { autoAlpha: 0, x: 26, duration: 1.1, ease: EXPO, stagger: 0.07, delay: i * 0.08 });
+    frameIn(s.querySelector("figure"), { delay: 0.15 + i * 0.08 });
+  }), "top 84%");
+  const line = $(".gx-steps-line i");
+  if (line) gsap.fromTo(line, { scaleY: 0 }, { scaleY: 1, ease: "none",
+    scrollTrigger: { trigger: ".gx-steps", start: "top 62%", end: "bottom 62%", scrub: SCRUB } });
+
+  /* ---------- 5 · Savoir-faire : la photo suit le texte ---------- */
+  const labItems = $$(".gx-lab-item"), labImgs = $$(".gx-lab-photo img"), labDots = $$(".gx-lab-dots li");
+  labImgs.forEach(img => { img.loading = "eager"; });
+  const setLab = i => {
+    labItems.forEach((el, j) => el.classList.toggle("is-on", j === i));
+    labImgs.forEach((el, j) => el.classList.toggle("is-on", j === i));
+    labDots.forEach((el, j) => el.classList.toggle("is-on", j === i));
+  };
+  labItems.forEach((el, i) => ScrollTrigger.create({ trigger: el, start: "top 60%", end: "bottom 60%",
+    onToggle: self => { if (self.isActive) setLab(i); } }));
+  const labPhoto = $(".gx-lab-photo");
+  if (labPhoto) gsap.fromTo(labPhoto, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.6, ease: CINE, clearProps: "clipPath",
+    scrollTrigger: { trigger: labPhoto, start: "top 82%", once: true } });
+  onEnter(labItems, batch => batch.forEach(it => gsap.from(it.children, { autoAlpha: 0, x: 26, duration: 1.1, ease: EXPO, stagger: 0.07 })), "top 80%");
+
+  /* ---------- 6 · Marques : les panneaux s'ouvrent l'un après l'autre ---------- */
+  if (panels.length) {
+    ScrollTrigger.create({ trigger: ".gx-panels", start: "top 85%", once: true, onEnter: () => gsap.fromTo(panels, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.5, ease: CINE, stagger: 0.12, clearProps: "clipPath" }) });
+  }
+
+  /* ---------- 7 · Export : la photo s'ouvre en pleine largeur, puis les zones et la carte ---------- */
+  const ship = $(".gx-export-photo");
+  if (ship) {
+    gsap.fromTo(ship, { clipPath: "inset(0% 8% 0% 8% round 6px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none",
+      scrollTrigger: { trigger: ship, start: "top 95%", end: "top 20%", scrub: SCRUB } });
+    gsap.fromTo(ship.querySelector("img"), { scale: 1.2, yPercent: -6 }, { scale: 1, yPercent: 4, ease: "none",
+      scrollTrigger: { trigger: ship, start: "top bottom", end: "bottom top", scrub: SCRUB } });
+  }
+  onEnter(".gx-zone", batch => gsap.from(batch, { autoAlpha: 0, x: 26, duration: 1, ease: EXPO, stagger: 0.09 }));
+  onEnter(".gx-map", batch => frameIn(batch, { duration: 1.8 }), "top 82%");
+
+  /* ---------- 8 · Engagements, puis contact ---------- */
+  onEnter(".gx-values li", batch => {
+    frameIn(batch.map(li => li.querySelector("figure")), { stagger: 0.12 });
+    gsap.from(batch.map(li => [...li.querySelectorAll("h3, p")]).flat(), { autoAlpha: 0, x: 20, duration: 1, ease: EXPO, stagger: 0.06, delay: 0.3 });
+  });
+  const fillTop = $(".gx-fill-top");
+  if (fillTop) gsap.fromTo(fillTop, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "none",
+    scrollTrigger: { trigger: ".gx-cta", start: "top 85%", end: "center 50%", scrub: SCRUB } });
+
+  /* Boutons magnétiques (souris uniquement) : mesure au survol, pas à chaque image */
+  if (fine) $$(".gx-cta .gx-btn").forEach(b => {
+    const xTo = gsap.quickTo(b, "x", { duration: 0.6, ease: "power3.out" }), yTo = gsap.quickTo(b, "y", { duration: 0.6, ease: "power3.out" });
+    let r = null;
+    b.addEventListener("mouseenter", () => (r = b.getBoundingClientRect()));
+    b.addEventListener("mousemove", e => { if (!r) return; xTo((e.clientX - r.left - r.width / 2) * 0.25); yTo((e.clientY - r.top - r.height / 2) * 0.3); });
+    b.addEventListener("mouseleave", () => { r = null; xTo(0); yTo(0); });
+  });
+
+  /* ---------- Recalcul quand les images et polices arrivent ---------- */
+  let rt;
+  const refresh = () => { clearTimeout(rt); rt = setTimeout(() => ScrollTrigger.refresh(), 200); };
+  addEventListener("load", refresh);
+  document.fonts && document.fonts.ready.then(refresh);
+  if ("ResizeObserver" in window) {
+    let h = root.offsetHeight;
+    new ResizeObserver(() => { if (Math.abs(root.offsetHeight - h) > 2) { h = root.offsetHeight; refresh(); } }).observe(root);
+  }
+})();
+</script>
 </body>
 </html>
