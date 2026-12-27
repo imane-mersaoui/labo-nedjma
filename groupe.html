@@ -285,7 +285,7 @@ html.lenis, html.lenis body { height: auto; }
 /* v6 ouverture : 5 photos de même dimension, légende dans le cadre */
 .gx-strip { grid-template-columns: repeat(5, 1fr); align-items: stretch; }
 .gx-card { position: relative; }
-.gx-card img, .gx-card--a img, .gx-card--b img, .gx-card--c img, .gx-card--d img, .gx-card--e img { height: clamp(300px, 32vw, 460px); border-radius: var(--gx-r); }
+.gx-card img, .gx-card--a img, .gx-card--b img, .gx-card--c img, .gx-card--d img, .gx-card--e img { height: clamp(240px, 25vw, 360px); border-radius: var(--gx-r); }
 .gx-card .gx-mask, .gx-card--c .gx-mask { border-radius: var(--gx-r); }
 .gx-card .gx-mask::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 8, 74, 0) 55%, rgba(0, 8, 74, .55) 100%); pointer-events: none; }
 .gx-card .gx-mask { position: relative; }
@@ -295,7 +295,7 @@ html.lenis, html.lenis body { height: auto; }
 .gx-card figcaption::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--gx-gold); }
 @media (max-width: 900px) {
   .gx-strip { grid-template-columns: repeat(5, 62vw); }
-  .gx-card img, .gx-card--a img, .gx-card--b img, .gx-card--c img, .gx-card--d img, .gx-card--e img { height: auto !important; aspect-ratio: 3 / 4; }
+  .gx-card img, .gx-card--a img, .gx-card--b img, .gx-card--c img, .gx-card--d img, .gx-card--e img { height: auto !important; aspect-ratio: 4 / 5; }
 }
 </style>
 <style>[data-soon]{pointer-events:none;cursor:default;opacity:.45}</style>
