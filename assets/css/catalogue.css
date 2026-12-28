@@ -140,3 +140,7 @@ body.pdx-open { overflow: hidden; }
 }
 .pdx-content { min-width: 0; }
 @media (max-width: 760px) { .pdx-inner { grid-template-columns: minmax(0, 1fr); } }
+
+/* v4 : visuels détourés (fond transparent) */
+.pc-media > img, .pdx-media > img, .pdx-rel .rel-img > img { mix-blend-mode: normal; }
+.pc-media > img { padding: 7%; filter: drop-shadow(0 14px 18px rgba(30, 20, 40, .12)); }

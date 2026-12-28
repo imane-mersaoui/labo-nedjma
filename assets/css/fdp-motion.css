@@ -3,12 +3,11 @@
    Base crème + bleu nuit. Une seule couleur vive par section.
    Propre à flux-de-passion.html : ne touche pas au reste du site.
    ========================================================= */
-/* ---------- Polices du brandbook (fichiers à placer dans assets/fonts/) ----------
-   Si la police est installée sur l'ordinateur, local() la prend directement. */
-@font-face { font-family: "Neue Corp"; src: local("Neue Corp"), local("NeueCorp-Regular"), url("../fonts/NeueCorp.woff2") format("woff2"), url("../fonts/NeueCorp.otf") format("opentype"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "Qunetin"; src: local("Qunetin"), url("../fonts/Qunetin.woff2") format("woff2"), url("../fonts/Qunetin.otf") format("opentype"), url("../fonts/Qunetin.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "DIN Next Arabic Cond"; src: local("DIN Next LT Arabic Condensed Bold"), local("DIN Next Arabic Condensed"), url("../fonts/DINNextArabicCond.woff2") format("woff2"), url("../fonts/DINNextArabicCond.otf") format("opentype"), url("../fonts/DINNextArabicCond.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "Dast Nevis"; src: local("Dast Nevis"), local("DastNevis"), url("../fonts/DastNevis.woff2") format("woff2"), url("../fonts/DastNevis.otf") format("opentype"), url("../fonts/DastNevis.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+/* ---------- Polices du brandbook Flux de Passion (assets/fonts/web/passion) ---------- */
+@font-face { font-family: "Neue Corp"; src: url("../fonts/web/passion/NeueCorp-CondensedUltrabold.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Qunetin"; src: url("../fonts/web/passion/Quentin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "DIN Next Arabic Cond"; src: url("../fonts/web/passion/DINArabicCond-Bold.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Dast Nevis"; src: url("../fonts/web/passion/DastNevis.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 
 .fdp-page {
   /* base */
